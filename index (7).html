@@ -1,0 +1,4864 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="大富豪">
+<meta name="theme-color" content="#14191d">
+<link id="pwa-apple-icon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%2314191d' stroke='%23d8b156' stroke-width='6'/%3E%3Cpath d='M96,36 C78,66 58,82 58,102 C58,115 69,123 81,123 C88,123 93,118 96,112 C99,118 104,123 111,123 C123,123 134,115 134,102 C134,82 114,66 96,36 Z M89,110 L80,136 L112,136 L103,110 Z' fill='%23f5d682'/%3E%3C/svg%3E">
+<link id="pwa-icon" rel="icon" type="image/png" sizes="192x192" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%2314191d' stroke='%23d8b156' stroke-width='6'/%3E%3Cpath d='M96,36 C78,66 58,82 58,102 C58,115 69,123 81,123 C88,123 93,118 96,112 C99,118 104,123 111,123 C123,123 134,115 134,102 C134,82 114,66 96,36 Z M89,110 L80,136 L112,136 L103,110 Z' fill='%23f5d682'/%3E%3C/svg%3E">
+<link id="pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%A4%A7%E5%AF%8C%E8%B1%AA%20-%20Luxury%20Casino%22%2C%22short_name%22%3A%22%E5%A4%A7%E5%AF%8C%E8%B1%AA%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22theme_color%22%3A%22%2314191d%22%2C%22background_color%22%3A%22%2314191d%22%7D">
+<title>大富豪 - Luxury Casino Portrait Edition</title>
+<!-- [AD_HEAD_SCRIPT] ここにAdSense等のhead用スクリプトを貼り付け -->
+<style>
+:root {
+  --bg-dark: #0e1215;
+  --felt-center: #243638;
+  --felt-mid: #182326;
+  --felt-edge: #0e1518;
+  --gold-bright: #f5d682;
+  --gold-mid: #c9a14a;
+  --gold-dark: #6d5320;
+  --text-main: #f4efe3;
+  --text-sub: #b5ae9e;
+  --card-w: clamp(58px, 16.4vw, 76px);
+  --card-h: clamp(82px, 23vw, 106px);
+  --table-card-w: clamp(66px, 18.2vw, 82px);
+  --table-card-h: clamp(92px, 25.5vw, 115px);
+  --opp-card-w: clamp(22px, 6.2vw, 28px);
+  --opp-card-h: clamp(31px, 8.7vw, 39px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+  touch-action: manipulation;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  max-width: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #1d252a 0%, #101417 68%, #080a0c 100%);
+}
+
+@supports (height: 100dvh) {
+  #app { height: 100dvh; }
+}
+
+/* ===== 3D Luxury Casino Table (Portrait Oval Background) ===== */
+.table-outer {
+  position: absolute;
+  inset: 4px 5px;
+  border-radius: 56px / 76px;
+  background: linear-gradient(165deg, #2d3439 0%, #161b1f 48%, #0c0f12 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.12),
+    inset 0 -8px 16px rgba(0,0,0,0.92),
+    0 10px 28px rgba(0,0,0,0.88);
+  border: 2px solid #4c3d1e;
+  padding: 8px;
+  pointer-events: none;
+}
+
+.table-gold-rim {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 48px / 68px;
+  padding: 2.5px;
+  background: linear-gradient(145deg, #8b6d2e 0%, #f1d382 22%, #6d521e 48%, #e5c36c 76%, #5c4418 100%);
+  box-shadow: 0 0 0 2px #101417, 0 6px 18px rgba(0,0,0,0.8);
+}
+
+.table-felt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 45px / 65px;
+  background:
+    radial-gradient(ellipse 76% 52% at 50% 44%, var(--felt-center) 0%, var(--felt-mid) 56%, var(--felt-edge) 100%);
+  box-shadow:
+    inset 0 0 42px rgba(0,0,0,0.85),
+    inset 0 0 10px rgba(0,0,0,0.92);
+  overflow: hidden;
+  transition: background 0.55s ease;
+}
+
+.table-felt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 4px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,0.03) 0px, rgba(0,0,0,0.03) 1px, transparent 1px, transparent 4px);
+}
+
+.table-felt::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 38px / 58px;
+  border: 1px solid rgba(201, 161, 74, 0.22);
+}
+
+#app.revolution-active .table-felt {
+  background:
+    radial-gradient(ellipse 76% 52% at 50% 44%, #3f2025 0%, #24151a 56%, #110b0e 100%);
+}
+
+#app.eleven-active .table-felt {
+  box-shadow:
+    inset 0 0 54px rgba(122, 74, 218, 0.38),
+    inset 0 0 12px rgba(0,0,0,0.92);
+}
+
+.felt-medallion {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: clamp(160px, 48vw, 220px);
+  height: clamp(160px, 48vw, 220px);
+  transform: translate(-50%, -50%);
+  opacity: 0.22;
+}
+
+/* ===== Portrait 4-Zone Vertical Shell (Zero-Overlap Structural Layout) ===== */
+.game-shell {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding-top: max(8px, env(safe-area-inset-top));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  padding-left: max(10px, env(safe-area-inset-left));
+  padding-right: max(10px, env(safe-area-inset-right));
+}
+
+/* ===== ZONE 1: Top Menu & Round Crest ===== */
+.zone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 44px;
+  flex-shrink: 0;
+  z-index: 40;
+}
+
+.top-left-bar {
+  display: flex;
+  gap: 3.5px;
+  min-width: 0;
+}
+
+.ctrl-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+  height: 36px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  border: 1.4px solid rgba(201, 161, 74, 0.54);
+  background: linear-gradient(180deg, rgba(44, 52, 59, 0.94) 0%, rgba(20, 25, 30, 0.97) 100%);
+  color: var(--text-main);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.14);
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.2s ease, opacity 0.15s ease;
+}
+
+.ctrl-btn:active { transform: scale(0.93); }
+.ctrl-btn .c-top { font-size: 10px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.15; white-space: nowrap; }
+.ctrl-btn .c-sub { font-size: 9px; color: var(--gold-bright); font-weight: 700; line-height: 1.1; margin-top: 1px; }
+.ctrl-btn.is-off { border-color: rgba(130, 140, 148, 0.35); opacity: 0.7; }
+.ctrl-btn.is-off .c-sub { color: #8c969e; }
+
+.top-right-crest {
+  min-width: 70px;
+  height: 38px;
+  padding: 2px 10px;
+  border-radius: 19px;
+  background: radial-gradient(circle at 35% 30%, #2d3439 0%, #13171b 82%);
+  border: 1.6px solid var(--gold-mid);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.7), inset 0 0 8px rgba(245,214,130,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.crest-title { font-size: 8.5px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.6px; line-height: 1.05; }
+.crest-round { font-size: 11px; font-weight: 900; color: #fff; line-height: 1.15; }
+.crest-cpu { font-size: 8px; font-weight: 800; color: #9ce6ff; line-height: 1.05; margin-top: 1px; }
+
+/* ===== ZONE 2: Opponents Row (3 Compact Arch-Arranged Panels) ===== */
+.zone-opponents {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.opp-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.opp-slot.slot-side {
+  margin-top: 8px;
+}
+
+.opp-hud {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 2px 7px 2px 4px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(36, 43, 50, 0.94) 0%, rgba(16, 20, 24, 0.96) 100%);
+  border: 1.5px solid rgba(190, 160, 96, 0.45);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.1);
+  transition: border-color 0.2s, box-shadow 0.2s, opacity 0.25s;
+}
+
+.opp-hud.active-turn {
+  border-color: #f8d97c;
+  box-shadow: 0 0 13px rgba(248, 217, 124, 0.78), 0 4px 10px rgba(0,0,0,0.7);
+}
+
+.opp-hud.is-finished {
+  opacity: 0.65;
+  border-color: rgba(120, 195, 140, 0.6);
+}
+
+.opp-hud.is-foul {
+  opacity: 0.68;
+  border-color: rgba(230, 82, 82, 0.7);
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4b555e, #1a2025);
+  border: 1.4px solid var(--gold-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar-wrap svg { width: 15px; height: 15px; fill: #d7cfb8; }
+
+.rank-mini-badge {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #15191d;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.7);
+}
+
+.rank-0 { background: linear-gradient(135deg, #ffe27a, #c7921e); color: #241800; }
+.rank-1 { background: linear-gradient(135deg, #e0e8ef, #8fa0b0); color: #161d24; }
+.rank-2 { background: linear-gradient(135deg, #c98d59, #7d4a23); color: #fff; }
+.rank-3 { background: linear-gradient(135deg, #6b727a, #363b40); color: #ddd; }
+.rank-none { background: #3c464f; color: #ddd; }
+
+.hud-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.hud-name {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-rank {
+  font-size: 8.5px;
+  color: var(--gold-bright);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-count {
+  padding-left: 5px;
+  border-left: 1px solid rgba(255,255,255,0.16);
+  font-size: 13px;
+  font-weight: 900;
+  color: #fff;
+  min-width: 21px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.opp-fan {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin-top: 3px;
+  pointer-events: none;
+}
+
+.opp-card {
+  position: absolute;
+  width: var(--opp-card-w);
+  height: var(--opp-card-h);
+  border-radius: 3.5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.65);
+  overflow: hidden;
+}
+
+.opp-card svg { width: 100%; height: 100%; display: block; }
+
+/* Action Bubbles */
+.action-bubble {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #fff;
+  background: rgba(16, 21, 26, 0.95);
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.72);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 48;
+  white-space: nowrap;
+}
+
+.action-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+.action-bubble.pass-b { border-color: #8896a2; color: #cfd8df; }
+.action-bubble.win-b { border-color: #ffe27a; background: linear-gradient(135deg, #5d4614, #281e08); color: #ffe999; }
+.action-bubble.foul-b { border-color: #ff6262; background: linear-gradient(135deg, #681616, #290909); color: #ffd4d4; }
+.action-bubble.spec-b { border-color: #6ee7ff; background: linear-gradient(135deg, #104966, #082332); color: #e2f9ff; }
+
+#bubble-0 {
+  top: auto;
+  bottom: 44px;
+  left: 50%;
+}
+
+/* ===== ZONE 3: Spacious Center Table (Status Pills + Played Pile + Guide Banner) ===== */
+.zone-center {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-status-wrap {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.status-pills {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  padding: 0 8px;
+}
+
+.status-pill {
+  padding: 2px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  border-radius: 5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.55);
+}
+
+.pill-rev {
+  color: #ffdf85;
+  background: linear-gradient(90deg, rgba(130, 32, 24, 0.92), rgba(168, 40, 28, 0.92));
+  border: 1px solid rgba(245, 200, 100, 0.8);
+}
+
+.pill-11 {
+  color: #e6d3ff;
+  background: rgba(88, 42, 156, 0.88);
+  border: 1px solid rgba(196, 152, 255, 0.8);
+}
+
+.pill-shibari {
+  color: #ffe8a3;
+  background: rgba(145, 92, 16, 0.9);
+  border: 1px solid rgba(247, 200, 90, 0.85);
+}
+
+.pill-geki {
+  color: #fff0b8;
+  background: linear-gradient(135deg, #b83018, #70160b);
+  border: 1px solid #ffd269;
+}
+
+.table-hint-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(244, 237, 222, 0.92);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.95);
+  background: rgba(12, 17, 20, 0.48);
+  padding: 2px 10px;
+  border-radius: 10px;
+  letter-spacing: 0.2px;
+  text-align: center;
+  max-width: 92%;
+}
+
+.table-pile {
+  position: relative;
+  width: 240px;
+  height: 136px;
+  margin-top: 24px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.played-card-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--table-card-w);
+  height: var(--table-card-h);
+  border-radius: 7px;
+  box-shadow: 0 7px 18px rgba(0,0,0,0.75), 0 1px 2px rgba(0,0,0,0.5);
+  transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.22s ease;
+}
+
+.played-card-wrap.old-pile {
+  filter: brightness(0.74);
+}
+
+.played-card-wrap svg { width: 100%; height: 100%; display: block; border-radius: 7px; }
+
+/* Selection Mode Banner (Card Exchange / 7-Pass / 10-Discard) */
+.mode-banner {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 94%;
+  padding: 7px 12px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(46, 36, 16, 0.96), rgba(24, 18, 8, 0.97));
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.82);
+  text-align: center;
+  z-index: 55;
+  display: none;
+}
+
+.mode-banner.show { display: block; }
+.mode-banner.mode-seven { background: linear-gradient(180deg, rgba(56, 38, 12, 0.96), rgba(28, 18, 6, 0.97)); border-color: #ffd76a; }
+.mode-banner.mode-ten { background: linear-gradient(180deg, rgba(40, 24, 62, 0.96), rgba(20, 12, 34, 0.97)); border-color: #c99eff; }
+.mode-banner-title { font-size: 12px; font-weight: 900; color: var(--gold-bright); }
+.mode-banner.mode-ten .mode-banner-title { color: #e2c4ff; }
+.mode-banner-sub { font-size: 10.5px; color: #f4efe3; margin-top: 2px; line-height: 1.3; }
+
+/* ===== ZONE 4: Bottom Player Controls + Thumb Buttons + 1/2-Row Large Hand ===== */
+.zone-bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  z-index: 35;
+}
+
+.self-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#hud-self {
+  width: auto;
+  min-width: 148px;
+  max-width: 52%;
+  height: 36px;
+  padding: 2px 9px 2px 5px;
+}
+
+.util-row {
+  display: flex;
+  gap: 5px;
+}
+
+.mini-btn {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #efe8d8;
+  background: linear-gradient(180deg, rgba(48, 56, 64, 0.94), rgba(22, 27, 31, 0.97));
+  border: 1.2px solid rgba(201, 161, 74, 0.52);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+  cursor: pointer;
+}
+
+.mini-btn:active { transform: scale(0.94); }
+.mini-btn:disabled { opacity: 0.38; pointer-events: none; }
+
+/* Thumb-Friendly Horizontal Action Buttons Right Above Hand */
+.action-bar-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.foul-warn-tag {
+  align-self: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffdddd;
+  background: rgba(168, 28, 28, 0.94);
+  border: 1px solid #ff8080;
+  padding: 2px 10px;
+  border-radius: 8px;
+  display: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.65);
+}
+
+.foul-warn-tag.show { display: inline-block; }
+
+.action-bar {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.act-btn {
+  height: 48px;
+  border-radius: 12px;
+  border: 1.8px solid rgba(201, 161, 74, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.18s ease, filter 0.18s ease, opacity 0.18s ease;
+  box-shadow: 0 5px 14px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,255,255,0.22);
+}
+
+.act-btn:active:not(:disabled) { transform: scale(0.96); }
+.act-btn:disabled { opacity: 0.4; cursor: default; filter: grayscale(0.5); }
+
+.btn-play {
+  flex: 1.45;
+  background: linear-gradient(180deg, #326498 0%, #1d3c60 55%, #142a44 100%);
+  color: #fff;
+}
+
+.btn-play.ready {
+  border-color: #ffe38f;
+  background: linear-gradient(180deg, #4b8cd1 0%, #265a92 52%, #193b63 100%);
+  box-shadow:
+    0 0 16px rgba(82, 164, 245, 0.72),
+    0 0 6px rgba(255, 227, 143, 0.65),
+    0 5px 14px rgba(0,0,0,0.72),
+    inset 0 1px 1px rgba(255,255,255,0.38);
+}
+
+.btn-play.ready.mode-action {
+  border-color: #ffe699;
+  background: linear-gradient(180deg, #d7a640 0%, #9b6e19 100%);
+  color: #1c1202;
+  box-shadow: 0 0 16px rgba(245, 206, 98, 0.78), 0 5px 14px rgba(0,0,0,0.72);
+}
+
+.btn-play.ready.foul-ready {
+  border-color: #ff8e8e;
+  background: linear-gradient(180deg, #b83a3a 0%, #7d1e1e 100%);
+  box-shadow: 0 0 14px rgba(240, 75, 75, 0.75), 0 5px 14px rgba(0,0,0,0.72);
+}
+
+.btn-pass {
+  flex: 1;
+  background: linear-gradient(180deg, #4a535b 0%, #293036 60%, #1b2025 100%);
+  color: #efe7d8;
+}
+
+.act-main { font-size: 15px; font-weight: 900; letter-spacing: 0.8px; }
+.act-sub { font-size: 10px; font-weight: 800; opacity: 0.85; letter-spacing: 0.6px; }
+
+/* Player Hand Container (2-Row Auto Split for 8+ Cards, Large 1-Row Fan for <=7 Cards) */
+.player-hand-area {
+  position: relative;
+  width: 100%;
+  height: 192px;
+  flex-shrink: 0;
+  transition: height 0.2s ease;
+}
+
+.hand-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hand-card {
+  position: absolute;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: 7px;
+  cursor: pointer;
+  transform-origin: 50% 85%;
+  transition: transform 0.14s cubic-bezier(0.2, 0.85, 0.25, 1), filter 0.14s ease, box-shadow 0.14s ease;
+  box-shadow:
+    0 5px 14px rgba(0,0,0,0.74),
+    0 2px 0 #c7beaa;
+}
+
+.hand-card svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 7px;
+}
+
+.hand-card.playable-hint::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(245, 214, 130, 0.56);
+  pointer-events: none;
+}
+
+.hand-card.dimmed {
+  filter: brightness(0.72) saturate(0.84);
+}
+
+.hand-card.selected {
+  filter: brightness(1.07) !important;
+  box-shadow:
+    0 0 0 2.6px #ffe285,
+    0 0 18px rgba(248, 206, 92, 0.94),
+    0 12px 22px rgba(0,0,0,0.85);
+}
+
+/* ===== Dramatic Cut-In Overlay ===== */
+.cutin-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 120;
+  overflow: hidden;
+}
+
+.cutin-bar {
+  width: 100%;
+  padding: 13px 16px;
+  text-align: center;
+  opacity: 0;
+  transform: scaleX(0.3) skewX(-10deg);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
+  border-top: 2px solid #ffe48f;
+  border-bottom: 2px solid #ffe48f;
+  box-shadow: 0 0 34px rgba(0,0,0,0.85);
+}
+
+.cutin-bar.show {
+  opacity: 1;
+  transform: scaleX(1) skewX(-6deg);
+}
+
+.cutin-main {
+  font-size: clamp(24px, 7.2vw, 34px);
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.92), 0 0 18px rgba(255,220,120,0.65);
+}
+
+.cutin-sub {
+  font-size: clamp(10.5px, 3vw, 13px);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 2px;
+  opacity: 0.94;
+}
+
+.cutin-gold { background: linear-gradient(90deg, transparent, rgba(132, 92, 16, 0.94) 16%, rgba(176, 126, 24, 0.96) 50%, rgba(132, 92, 16, 0.94) 84%, transparent); color: #fff6d2; }
+.cutin-red { background: linear-gradient(90deg, transparent, rgba(145, 22, 22, 0.95) 16%, rgba(196, 34, 34, 0.97) 50%, rgba(145, 22, 22, 0.95) 84%, transparent); color: #ffebeb; }
+.cutin-cyan { background: linear-gradient(90deg, transparent, rgba(14, 92, 128, 0.95) 16%, rgba(28, 138, 184, 0.97) 50%, rgba(14, 92, 128, 0.95) 84%, transparent); color: #e2f9ff; }
+.cutin-purple { background: linear-gradient(90deg, transparent, rgba(84, 34, 148, 0.95) 16%, rgba(122, 54, 204, 0.97) 50%, rgba(84, 34, 148, 0.95) 84%, transparent); color: #f3e6ff; }
+.cutin-emerald { background: linear-gradient(90deg, transparent, rgba(14, 108, 78, 0.95) 16%, rgba(26, 152, 112, 0.97) 50%, rgba(14, 108, 78, 0.95) 84%, transparent); color: #e2fff4; }
+
+/* ===== Modals (Portrait-Optimized) ===== */
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 9, 12, 0.8);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 12px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-box {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90dvh;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #212930 0%, #13181c 100%);
+  border: 2px solid var(--gold-mid);
+  box-shadow: 0 16px 42px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.12);
+  padding: 14px 14px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(201, 161, 74, 0.36);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.modal-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 0.6px;
+}
+
+.modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 161, 74, 0.55);
+  background: #1b2126;
+  color: #e9e2d0;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cpu-level-box {
+  margin-bottom: 9px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(11, 15, 19, 0.78);
+  border: 1px solid rgba(201, 161, 74, 0.42);
+}
+
+.cpu-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.cpu-level-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 0.4px;
+}
+
+.cpu-level-desc {
+  font-size: 9.5px;
+  color: #cbd5df;
+  text-align: right;
+}
+
+.cpu-seg-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.cpu-seg-btn {
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: 1.2px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 37, 43, 0.9);
+  color: #cfd6dc;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.cpu-seg-btn.active {
+  background: linear-gradient(180deg, #e0b656, #9d7320);
+  color: #1c1202;
+  border-color: #ffe89e;
+  box-shadow: 0 0 10px rgba(245, 208, 108, 0.45);
+}
+
+.cpu-seg-btn[data-level="ultimate"].active {
+  background: linear-gradient(180deg, #e24848, #8f1818);
+  color: #fff5f5;
+  border-color: #ff9c9c;
+  box-shadow: 0 0 12px rgba(235, 68, 68, 0.55);
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.rule-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: rgba(11, 15, 19, 0.72);
+  border: 1px solid rgba(255,255,255,0.09);
+  cursor: pointer;
+}
+
+.rule-item.is-new {
+  border-color: rgba(245, 214, 130, 0.35);
+}
+
+.rule-label-wrap { display: flex; flex-direction: column; min-width: 0; }
+.rule-name { font-size: 11px; font-weight: 800; color: #f4efe3; line-height: 1.2; }
+.rule-desc { font-size: 9px; color: #a1abb4; line-height: 1.2; margin-top: 2px; }
+
+.toggle-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 10px;
+  background: #39424a;
+  flex-shrink: 0;
+  transition: background 0.18s;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+.toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #d8dfe5;
+  transition: transform 0.18s;
+}
+
+.rule-item.on .toggle-switch { background: linear-gradient(135deg, #d7ac4d, #9b7320); border-color: #ffe38f; }
+.rule-item.on .toggle-switch::after { transform: translateX(15px); background: #fff9e6; }
+
+.modal-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.preset-group {
+  display: flex;
+  gap: 6px;
+}
+
+.preset-group .modal-btn { flex: 1; text-align: center; }
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-actions .modal-btn { flex: 1; text-align: center; padding: 10px 12px; font-size: 12.5px; }
+
+.modal-btn {
+  padding: 8px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid rgba(201, 161, 74, 0.55);
+  background: linear-gradient(180deg, #323c44, #1b2126);
+  color: #f4efe3;
+}
+
+.modal-btn.primary {
+  background: linear-gradient(180deg, #ddb253, #987020);
+  color: #1c1303;
+  border-color: #ffe699;
+}
+
+.modal-btn:active { transform: scale(0.96); }
+
+/* Result List (Single Column for Portrait Clarity) */
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 8px 0;
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(14, 18, 22, 0.76);
+  border: 1px solid rgba(201, 161, 74, 0.35);
+}
+
+.result-row.is-human { border-color: #ffe27a; background: rgba(76, 60, 22, 0.45); }
+.res-rank-badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; min-width: 58px; text-align: center; }
+.res-name { font-size: 13px; font-weight: 800; color: #fff; }
+.res-note { font-size: 10px; color: #d8c28a; margin-top: 1px; }
+.res-pts { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--gold-bright); }
+
+/* Exchange Summary */
+.ex-summary-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.ex-col { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ex-col-title { font-size: 11px; font-weight: 800; color: var(--gold-bright); }
+.ex-cards-row { display: flex; gap: 6px; }
+.ex-mini-card { width: 58px; height: 81px; border-radius: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.7); }
+.ex-mini-card svg { width: 100%; height: 100%; display: block; border-radius: 5px; }
+
+/* ===== Ad Monetization Slots (Hidden Automatically When Empty) ===== */
+.ad-slot-box {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+}
+
+.ad-slot-box.has-ad {
+  display: flex;
+}
+
+.ad-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: rgba(181, 174, 158, 0.62);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+  line-height: 1;
+}
+
+.ad-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 336px;
+  min-height: 50px;
+  border-radius: 6px;
+  background: rgba(10, 14, 17, 0.55);
+  overflow: hidden;
+}
+
+#ad-slot-result {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#ad-slot-result .ad-inner {
+  min-height: 50px;
+  max-height: 104px;
+}
+
+#ad-slot-bottom {
+  margin-top: 2px;
+  flex-shrink: 0;
+  z-index: 36;
+}
+
+#ad-slot-bottom .ad-inner {
+  height: 50px;
+  max-height: 50px;
+}
+
+/* ===== Guide & Privacy Policy Modal ===== */
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.guide-tab-btn {
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 1.4px solid rgba(201, 161, 74, 0.42);
+  background: rgba(16, 21, 26, 0.85);
+  color: #cbd5df;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.guide-tab-btn.active {
+  background: linear-gradient(180deg, #ddb253, #987020);
+  color: #1c1303;
+  border-color: #ffe699;
+}
+
+.guide-pane {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: #e8e1d2;
+}
+
+.guide-pane.active {
+  display: flex;
+}
+
+.guide-card {
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: rgba(11, 15, 19, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-card h4 {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: var(--gold-bright);
+  margin-bottom: 4px;
+}
+
+.guide-rule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.guide-rule-row {
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(18, 24, 29, 0.82);
+  border-left: 2.5px solid var(--gold-mid);
+}
+
+.guide-rule-row strong {
+  color: #ffe69e;
+  font-size: 11px;
+}
+
+.guide-rule-row p {
+  font-size: 10px;
+  color: #c5ced6;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+
+/* Compact height tuning for smaller Android phones (e.g. 360x740) */
+@media (max-height: 760px) {
+  .zone-top { height: 40px; }
+  .ctrl-btn { height: 33px; min-width: 41px; padding: 2px 4px; }
+  .opp-fan { height: 36px; }
+  .opp-slot.slot-side { margin-top: 5px; }
+  .act-btn { height: 43px; }
+  .player-hand-area { height: 174px; }
+  :root {
+    --card-w: clamp(54px, 15.5vw, 68px);
+    --card-h: clamp(76px, 21.7vw, 95px);
+  }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- Shared SVG Gradients -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <linearGradient id="dfCardBackBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2c3339"/>
+        <stop offset="50%" stop-color="#191e23"/>
+        <stop offset="100%" stop-color="#111518"/>
+      </linearGradient>
+      <linearGradient id="dfCardBackGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f3d480"/>
+        <stop offset="50%" stop-color="#b48a34"/>
+        <stop offset="100%" stop-color="#ebd07f"/>
+      </linearGradient>
+      <linearGradient id="dfCardIvory" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="72%" stop-color="#f9f6ee"/>
+        <stop offset="100%" stop-color="#efe9da"/>
+      </linearGradient>
+      <linearGradient id="dfJkRedBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#fff4f2"/>
+      </linearGradient>
+      <linearGradient id="dfJkBlkBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#eef2f6"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- 3D Portrait Casino Table Background -->
+  <div class="table-outer">
+    <div class="table-gold-rim">
+      <div class="table-felt">
+        <svg class="felt-medallion" viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#d9b45a" stroke-width="1.4">
+            <circle cx="100" cy="100" r="88" stroke-dasharray="4 3"/>
+            <circle cx="100" cy="100" r="76"/>
+            <circle cx="100" cy="100" r="46" opacity="0.7"/>
+            <polygon points="100,8 118,82 192,100 118,118 100,192 82,118 8,100 82,82" fill="rgba(217,180,90,0.08)"/>
+            <polygon points="100,26 112,88 174,100 112,112 100,174 88,112 26,100 88,88" opacity="0.65"/>
+            <polygon points="35,35 92,84 165,35 116,92 165,165 108,116 35,165 84,108" opacity="0.45"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Zone Portrait Game Shell -->
+  <div class="game-shell">
+    <!-- ZONE 1: Top Menu Bar & Round Badge -->
+    <header class="zone-top">
+      <div class="top-left-bar">
+        <button id="btn-bgm" class="ctrl-btn" type="button">
+          <span class="c-top">BGM</span>
+          <span class="c-sub" id="bgm-state">ON</span>
+        </button>
+        <button id="btn-se" class="ctrl-btn" type="button">
+          <span class="c-top">SE</span>
+          <span class="c-sub" id="se-state">ON</span>
+        </button>
+        <button id="btn-rules" class="ctrl-btn" type="button">
+          <span class="c-top">ルール</span>
+          <span class="c-sub">RULES</span>
+        </button>
+        <button id="btn-new" class="ctrl-btn" type="button">
+          <span class="c-top">新規</span>
+          <span class="c-sub">NEW</span>
+        </button>
+        <button id="btn-guide" class="ctrl-btn" type="button">
+          <span class="c-top">遊び方・規約</span>
+          <span class="c-sub">GUIDE</span>
+        </button>
+      </div>
+      <div class="top-right-crest">
+        <div class="crest-title">大富豪</div>
+        <div class="crest-round" id="round-label">第1戦</div>
+        <div class="crest-cpu" id="crest-cpu-label">CPU: 強</div>
+      </div>
+    </header>
+
+    <!-- ZONE 2: Opponents (Left: Kamicha, Center: Toimen, Right: Shimocha) -->
+    <section class="zone-opponents" aria-label="対戦相手">
+      <!-- Player 1: 上家 (Left) -->
+      <div class="opp-slot slot-side">
+        <div id="hud-left" class="opp-hud">
+          <div class="avatar-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12zm0 2.2c-3.8 0-7.2 2-7.2 4.5V20h14.4v-1.3c0-2.5-3.4-4.5-7.2-4.5z"/></svg>
+            <span id="badge-1" class="rank-mini-badge rank-none">平</span>
+          </div>
+          <div class="hud-info">
+            <div class="hud-name">上家</div>
+            <div class="hud-rank" id="rank-text-1">平民</div>
+          </div>
+          <div class="hud-count" id="count-1">13</div>
+        </div>
+        <div id="fan-left" class="opp-fan"></div>
+        <div id="bubble-1" class="action-bubble"></div>
+      </div>
+
+      <!-- Player 2: 対面 (Center Top) -->
+      <div class="opp-slot">
+        <div id="hud-top" class="opp-hud">
+          <div class="avatar-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12zm0 2.2c-3.8 0-7.2 2-7.2 4.5V20h14.4v-1.3c0-2.5-3.4-4.5-7.2-4.5z"/></svg>
+            <span id="badge-2" class="rank-mini-badge rank-none">平</span>
+          </div>
+          <div class="hud-info">
+            <div class="hud-name">対面</div>
+            <div class="hud-rank" id="rank-text-2">平民</div>
+          </div>
+          <div class="hud-count" id="count-2">13</div>
+        </div>
+        <div id="fan-top" class="opp-fan"></div>
+        <div id="bubble-2" class="action-bubble"></div>
+      </div>
+
+      <!-- Player 3: 下家 (Right) -->
+      <div class="opp-slot slot-side">
+        <div id="hud-right" class="opp-hud">
+          <div class="avatar-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12zm0 2.2c-3.8 0-7.2 2-7.2 4.5V20h14.4v-1.3c0-2.5-3.4-4.5-7.2-4.5z"/></svg>
+            <span id="badge-3" class="rank-mini-badge rank-none">平</span>
+          </div>
+          <div class="hud-info">
+            <div class="hud-name">下家</div>
+            <div class="hud-rank" id="rank-text-3">平民</div>
+          </div>
+          <div class="hud-count" id="count-3">13</div>
+        </div>
+        <div id="fan-right" class="opp-fan"></div>
+        <div id="bubble-3" class="action-bubble"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 3: Spacious Center Table -->
+    <main class="zone-center">
+      <div class="center-status-wrap">
+        <div class="status-pills" id="status-pills"></div>
+        <div class="table-hint-text" id="table-hint">ルールを確認して対戦開始</div>
+      </div>
+
+      <div id="table-pile" class="table-pile"></div>
+
+      <!-- Mode Guide Banner (Exchange / 7-Pass / 10-Discard) -->
+      <div id="mode-banner" class="mode-banner">
+        <div class="mode-banner-title" id="mode-banner-title">カード選択</div>
+        <div class="mode-banner-sub" id="mode-banner-sub">手札からカードを選んでください</div>
+      </div>
+    </main>
+
+    <!-- ZONE 4: Self Meta + Action Buttons + Hand -->
+    <section class="zone-bottom">
+      <div id="bubble-0" class="action-bubble"></div>
+
+      <div class="self-meta-row">
+        <div id="hud-self" class="opp-hud">
+          <div class="avatar-wrap">
+            <svg viewBox="0 0 24 24"><path d="M12 2.5C9.5 6.8 5 10.2 5 14c0 2.5 1.8 4.2 4 4.2 1.2 0 2.1-.5 2.6-1.2-.2 1.5-.8 2.8-1.9 3.8h4.6c-1.1-1-1.7-2.3-1.9-3.8.5.7 1.4 1.2 2.6 1.2 2.2 0 4-1.7 4-4.2 0-3.8-4.5-7.2-7-11.5z"/></svg>
+            <span id="badge-0" class="rank-mini-badge rank-none">平</span>
+          </div>
+          <div class="hud-info">
+            <div class="hud-name">あなた</div>
+            <div class="hud-rank" id="rank-text-0">平民</div>
+          </div>
+          <div class="hud-count" id="count-0">14</div>
+        </div>
+        <div class="util-row">
+          <button id="btn-hint" class="mini-btn" type="button">ヒント</button>
+          <button id="btn-sort" class="mini-btn" type="button">強さ順</button>
+          <button id="btn-clear-sel" class="mini-btn" type="button">解除</button>
+        </div>
+      </div>
+
+      <div class="action-bar-wrap">
+        <div id="foul-warn-tag" class="foul-warn-tag">⚠ 反則上がりになります</div>
+        <div class="action-bar">
+          <button id="btn-play" class="act-btn btn-play" type="button" disabled>
+            <span class="act-main" id="btn-play-main">出す</span>
+            <span class="act-sub" id="btn-play-sub">PLAY</span>
+          </button>
+          <button id="btn-pass" class="act-btn btn-pass" type="button" disabled>
+            <span class="act-main" id="btn-pass-main">パス</span>
+            <span class="act-sub" id="btn-pass-sub">PASS</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-hand-area" id="player-hand-area">
+        <div class="hand-stage" id="hand-stage"></div>
+      </div>
+
+      <!-- [AD_SLOT_BOTTOM] 画面最下部バナー枠（320x50px）: 広告タグ挿入時は class="ad-slot-box has-ad" に変更または自動検知で表示 -->
+      <aside id="ad-slot-bottom" class="ad-slot-box" aria-label="広告枠">
+        <div class="ad-label">SPONSORED</div>
+        <div class="ad-inner" id="ad-slot-bottom-inner">
+          <!-- [AD_BOTTOM_BANNER_320x50] ここに320x50バナー広告タグを貼り付け -->
+        </div>
+      </aside>
+    </section>
+  </div>
+
+  <!-- Cut-In Layer -->
+  <div class="cutin-layer">
+    <div id="cutin-bar" class="cutin-bar cutin-gold">
+      <div id="cutin-main" class="cutin-main">革命！</div>
+      <div id="cutin-sub" class="cutin-sub">REVOLUTION</div>
+    </div>
+  </div>
+
+  <!-- Rules / Start Modal -->
+  <div id="modal-rules" class="modal-backdrop open">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">大富豪 ルール＆CPU設定</div>
+        <button id="btn-rules-close" class="modal-close" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="cpu-level-box">
+        <div class="cpu-level-head">
+          <div class="cpu-level-title">CPUの強さ</div>
+          <div class="cpu-level-desc" id="cpu-level-desc">タクティカル（手数最小化・温存思考）</div>
+        </div>
+        <div class="cpu-seg-group" id="cpu-seg-group">
+          <button type="button" class="cpu-seg-btn" data-level="weak">弱</button>
+          <button type="button" class="cpu-seg-btn" data-level="normal">普通</button>
+          <button type="button" class="cpu-seg-btn active" data-level="strong">強</button>
+          <button type="button" class="cpu-seg-btn" data-level="ultimate">最強</button>
+        </div>
+      </div>
+      <div class="rules-grid" id="rules-grid"></div>
+      <div class="modal-footer">
+        <div class="preset-group">
+          <button id="preset-std" class="modal-btn" type="button">標準</button>
+          <button id="preset-all" class="modal-btn" type="button">全部ON</button>
+          <button id="preset-simple" class="modal-btn" type="button">シンプル</button>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-apply-only" class="modal-btn" type="button" style="display:none;">設定を適用</button>
+          <button id="btn-start-game" class="modal-btn primary" type="button">このルールで対戦開始</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Set Result Modal -->
+  <div id="modal-result" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="result-title">第1戦 結果発表</div>
+      </div>
+      <div class="result-list" id="result-list"></div>
+      <div class="modal-footer">
+        <div style="font-size:10.5px;color:#b8b09e;text-align:center;" id="result-next-info">次戦は大貧民⇔大富豪(2枚)・貧民⇔富豪(1枚)のカード交換を行います。</div>
+        <div class="modal-actions">
+          <button id="btn-res-new" class="modal-btn" type="button">新規対戦</button>
+          <button id="btn-res-next" class="modal-btn primary" type="button">次のセットへ</button>
+        </div>
+      </div>
+
+      <!-- [AD_SLOT_RESULT] リザルト画面内広告枠（320x50〜320x100px）: 広告タグ挿入時は class="ad-slot-box has-ad" に変更または自動検知で表示 -->
+      <aside id="ad-slot-result" class="ad-slot-box" aria-label="広告枠">
+        <div class="ad-label">SPONSORED</div>
+        <div class="ad-inner" id="ad-slot-result-inner">
+          <!-- [AD_RESULT_BANNER_320x100] ここに320x50〜320x100広告タグを貼り付け -->
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Exchange Summary Modal -->
+  <div id="modal-exchange" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="ex-modal-title">カード交換完了</div>
+      </div>
+      <div class="ex-summary-grid">
+        <div class="ex-col">
+          <div class="ex-col-title" id="ex-given-label">渡したカード</div>
+          <div class="ex-cards-row" id="ex-given-cards"></div>
+        </div>
+        <div style="font-size:20px;color:#f5d682;font-weight:900;">⇄</div>
+        <div class="ex-col">
+          <div class="ex-col-title" id="ex-recv-label">受け取ったカード</div>
+          <div class="ex-cards-row" id="ex-recv-cards"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button id="btn-ex-ok" class="modal-btn primary" type="button">対戦スタート</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play, Local Rules & Privacy Policy Modal -->
+  <div id="modal-guide" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">遊び方・ローカルルール＆プライバシーポリシー</div>
+        <button id="btn-guide-close" class="modal-close" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="guide-tabs">
+        <button id="tab-btn-rules" class="guide-tab-btn active" type="button">遊び方・ローカルルール解説</button>
+        <button id="tab-btn-policy" class="guide-tab-btn" type="button">プライバシーポリシー・規約</button>
+      </div>
+
+      <div id="guide-pane-rules" class="guide-pane active">
+        <div class="guide-card">
+          <h4>基本ルールと進行</h4>
+          <p>ジョーカー2枚を含む全54枚を4人に配り、手札を早く出し切ることを目指すトランプゲームです。カードの強さは通常時「3 &lt; 4 &lt; … &lt; K &lt; A &lt; 2 &lt; ジョーカー」の順で、全員がパスすると場が流れて最後にカードを出した人が親になります。第2戦以降は順位に応じたカード交換（大貧民⇔大富豪2枚、貧民⇔富豪1枚）を行います。</p>
+        </div>
+        <div class="guide-card">
+          <h4>搭載ローカルルール解説（全11種・設定画面でON/OFF可能）</h4>
+          <div class="guide-rule-list">
+            <div class="guide-rule-row">
+              <strong>1. 革命（4枚以上出し・4枚以上階段）</strong>
+              <p>同じ数字を4枚以上同時に出す（ジョーカー代用可）、または同スート4枚以上の階段を出すと「革命」が発動し、セット終了または再度の革命（革命返し）までカードの強さが逆転（3が最強、2が最弱。ジョーカーは常に最強）します。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>2. 8切り（はちぎり）</strong>
+              <p>数字の「8」を含むカード（単騎・ペア・複数枚・階段）を出すと強制的に場が流れ、出したプレイヤーがそのまま次の親になります。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>3. イレブンバック（11バック）</strong>
+              <p>「J（11）」を含むカードを出すと、その場が流れるまで一時的にカードの強さが逆転します（革命中に出した場合は通常順に戻ります）。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>4. 縛り・激縛り（しばり）</strong>
+              <p>直前の場と同じスート（マーク）のカードが連続して出されると「縛り」が発生し、場が流れるまで同じスートしか出せなくなります。「激縛り」ON時は、同スートかつ数字が1つ違いの連番で出されると次の数字も固定されます。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>5. 階段（同スート3枚以上の連番）</strong>
+              <p>同じスートで数字が3枚以上連続するカード（例：♠4・♠5・♠6）をまとめて出せます。ジョーカーを途中の欠番や両端の代用として混ぜることも可能です。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>6. スペ3返し（スペードの3返し）</strong>
+              <p>ジョーカーが1枚単騎で出された直後に限り、「♠3」を単騎で出してジョーカーに勝ち、場を流して親になることができます（革命中や縛り中でも有効です）。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>7. 都落ち（みやこおち）</strong>
+              <p>前のセットで「大富豪」だったプレイヤーが、次のセットで1位上がりを逃した（他のプレイヤーが先に1位で上がった）瞬間、手札を残したまま即座に最下位（大貧民）へ転落します。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>8. 反則上がり禁止</strong>
+              <p>最後の手札として「ジョーカー」「8（8切り有効時）」「最強札（通常時の2・革命/11バック時の3）」「スペ3返し」を出して上がることを禁止します。反則上がりを行うと即座に大貧民へ転落します。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>9. 5スキップ（ごスキップ）</strong>
+              <p>「5」を出した枚数分だけ、次のプレイヤーの順番を飛ばします（1枚なら1人飛ばし、2枚ペアなら2人飛ばし。一周して自分に戻った場合は場が流れて親になります）。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>10. 7渡し（ななわたし）</strong>
+              <p>「7」を出した場合、出した枚数分（残り手札枚数が上限）の不要なカードを自分の手札から選び、次の順番のプレイヤーへ渡します。7を出して手札が0枚になった場合はそのまま上がりとなります。</p>
+            </div>
+            <div class="guide-rule-row">
+              <strong>11. 10捨て（じゅうすて）</strong>
+              <p>「10」を出した場合、出した枚数分（残り手札枚数が上限）までの不要なカードを自分の手札から選び、場外（捨て札）へ破棄できます。10を出して手札が0枚になった場合はそのまま上がりとなります。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="guide-pane-policy" class="guide-pane">
+        <div class="guide-card">
+          <h4>広告の配信について（Google AdSense 等）</h4>
+          <p>当アプリ（Webサイト）では、第三者配信の広告サービス（Google AdSense および各種Webアドネットワーク）を利用する予定です。広告配信事業者は、ユーザーの興味に応じた商品やサービスの広告を表示するため、当サイトや他サイトへのアクセスに関する情報「Cookie（クッキー）」（氏名、住所、メールアドレス、電話番号は含まれません）を使用することがあります。</p>
+        </div>
+        <div class="guide-card">
+          <h4>パーソナライズ広告の無効化（オプトアウト）</h4>
+          <p>Google による広告配信における Cookie の利用を望まない場合、ユーザーは Google の「広告設定」ページにアクセスすることでパーソナライズ広告を無効にできます。また、ブラウザの設定から Cookie を無効にすることも可能です。</p>
+        </div>
+        <div class="guide-card">
+          <h4>ローカルデータの保存・免責事項</h4>
+          <p>当アプリのルール設定や対戦進行データは端末のブラウザ内（メモリ・オフラインキャッシュ）でのみ処理され、外部サーバーへ個人情報を送信することはありません。当アプリの利用により生じた損害等について、運営者は一切の責任を負いかねます。</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-actions">
+          <button id="btn-guide-ok" class="modal-btn primary" type="button">ゲームに戻る</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================================
+     1. CONSTANTS & RULE DEFINITIONS (12 LOCAL RULES)
+     ========================================================================= */
+  const SUITS = ['S', 'H', 'D', 'C'];
+  const SUIT_SYMBOLS = { S: '♠', H: '♥', D: '♦', C: '♣', JK: '★' };
+  const PLAYER_NAMES = ['あなた', '上家', '対面', '下家'];
+  const RANK_TITLES = ['大富豪', '富豪', '貧民', '大貧民'];
+  const RANK_SHORT = ['大', '富', '貧', '底'];
+  const RANK_POINTS = [3, 2, 1, 0];
+
+  const RULE_META = [
+    { key: 'revolution', name: '革命', desc: '4枚以上・階段4枚で逆転', def: true },
+    { key: 'eightCut', name: '8切り', desc: '8で場を流して親になる', def: true },
+    { key: 'elevenBack', name: 'イレブンバック', desc: 'Jで場が流れるまで逆転', def: true },
+    { key: 'shibari', name: '縛り', desc: '同スート連続で色固定', def: true },
+    { key: 'gekiShibari', name: '激縛り', desc: '同スート+連番で数字固定', def: true },
+    { key: 'stairs', name: '階段', desc: '同スート3枚以上の連番', def: true },
+    { key: 'spade3', name: 'スペ3返し', desc: 'JK単体に♠3で返して流す', def: true },
+    { key: 'miyakoOchi', name: '都落ち', desc: '前大富豪が1位以外で転落', def: true },
+    { key: 'foulFinish', name: '反則上がり禁止', desc: 'JK/8/最強札/♠3上がり禁止', def: true },
+    { key: 'fiveSkip', name: '5スキップ', desc: '5の枚数分だけ次を飛ばす', def: true, isNew: true },
+    { key: 'sevenPass', name: '7渡し', desc: '7の枚数分を次へ渡す', def: true, isNew: true },
+    { key: 'tenDiscard', name: '10捨て', desc: '10の枚数分を場外へ捨てる', def: true, isNew: true }
+  ];
+
+  /* =========================================================================
+     2. PROCEDURAL WEB AUDIO API (BGM + SE)
+     ========================================================================= */
+  const AudioEngine = {
+    ctx: null,
+    bgmOn: true,
+    seOn: true,
+    bgmGain: null,
+    seGain: null,
+    bgmTimer: null,
+    bgmStep: 0,
+    started: false,
+
+    iosUnlocked: false,
+
+    unlock() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        this.ctx = new AC();
+        this.bgmGain = this.ctx.createGain();
+        this.seGain = this.ctx.createGain();
+        this.bgmGain.gain.value = this.bgmOn ? 0.16 : 0.0;
+        this.seGain.gain.value = this.seOn ? 0.45 : 0.0;
+        this.bgmGain.connect(this.ctx.destination);
+        this.seGain.connect(this.ctx.destination);
+      }
+      if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
+        this.ctx.resume().catch(() => {});
+      }
+      // iOS Safari hardware audio unlock via silent 1-sample buffer source
+      if (!this.iosUnlocked && this.ctx) {
+        try {
+          const silentBuf = this.ctx.createBuffer(1, 1, 22050);
+          const silentSrc = this.ctx.createBufferSource();
+          silentSrc.buffer = silentBuf;
+          silentSrc.connect(this.ctx.destination);
+          silentSrc.start(0);
+          if (this.ctx.state === 'running') {
+            this.iosUnlocked = true;
+          }
+        } catch (e) {}
+      }
+      if (!this.started) {
+        this.started = true;
+        this.startBGM();
+      }
+    },
+
+    setBGM(on) {
+      this.bgmOn = on;
+      if (this.bgmGain && this.ctx) {
+        this.bgmGain.gain.setTargetAtTime(on ? 0.16 : 0.0, this.ctx.currentTime, 0.08);
+      }
+    },
+
+    setSE(on) {
+      this.seOn = on;
+      if (this.seGain && this.ctx) {
+        this.seGain.gain.setTargetAtTime(on ? 0.45 : 0.0, this.ctx.currentTime, 0.02);
+      }
+    },
+
+    startBGM() {
+      if (this.bgmTimer || !this.ctx) return;
+      const chords = [
+        [293.66, 349.23, 440.00, 523.25, 659.25],
+        [196.00, 349.23, 440.00, 493.88, 659.25],
+        [261.63, 329.63, 392.00, 493.88, 587.33],
+        [220.00, 277.18, 392.00, 466.16, 587.33]
+      ];
+      const bassLine = [
+        146.83, 164.81, 174.61, 196.00,
+        98.00, 110.00, 123.47, 130.81,
+        130.81, 146.83, 164.81, 146.83,
+        110.00, 123.47, 138.59, 146.83
+      ];
+
+      this.bgmTimer = setInterval(() => {
+        if (!this.ctx || !this.bgmOn || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const step = this.bgmStep % 16;
+        const chordIdx = Math.floor(step / 4);
+
+        if (step % 4 === 0 || step % 4 === 2) {
+          const notes = chords[chordIdx];
+          const dur = (step % 4 === 0) ? 1.55 : 0.72;
+          const vol = (step % 4 === 0) ? 0.075 : 0.042;
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const flt = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = idx === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq * 0.5, now);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(980, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(vol, now + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+            osc.connect(flt); flt.connect(g); g.connect(this.bgmGain);
+            osc.start(now); osc.stop(now + dur + 0.05);
+          });
+        }
+
+        const bFreq = bassLine[step];
+        const bOsc = this.ctx.createOscillator();
+        const bGain = this.ctx.createGain();
+        bOsc.type = 'triangle';
+        bOsc.frequency.setValueAtTime(bFreq * 0.5, now);
+        bGain.gain.setValueAtTime(0.0001, now);
+        bGain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        bOsc.connect(bGain); bGain.connect(this.bgmGain);
+        bOsc.start(now); bOsc.stop(now + 0.44);
+
+        this.playNoiseBurst(now, 0.035, 5200, 'highpass', step % 2 === 0 ? 0.028 : 0.015, this.bgmGain);
+        this.bgmStep++;
+      }, 460);
+    },
+
+    playNoiseBurst(startTime, duration, freq, filterType, volume, dest) {
+      if (!this.ctx) return;
+      const sampleRate = this.ctx.sampleRate;
+      const len = Math.max(1, Math.floor(sampleRate * duration));
+      const buf = this.ctx.createBuffer(1, len, sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+      const flt = this.ctx.createBiquadFilter();
+      flt.type = filterType;
+      flt.frequency.setValueAtTime(freq, startTime);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(volume, startTime);
+      g.gain.exponentialRampToValueAtTime(0.0005, startTime + duration);
+      src.connect(flt); flt.connect(g); g.connect(dest || this.seGain);
+      src.start(startTime);
+    },
+
+    playSE(type) {
+      if (!this.seOn) return;
+      this.unlock();
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      const now = this.ctx.currentTime;
+
+      if (type === 'select') {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(920, now + 0.04);
+        g.gain.setValueAtTime(0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(g); g.connect(this.seGain);
+        osc.start(now); osc.stop(now + 0.055);
+      } else if (type === 'deselect') {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.04);
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        osc.connect(g); g.connect(this.seGain);
+        osc.start(now); osc.stop(now + 0.055);
+      } else if (type === 'play') {
+        this.playNoiseBurst(now, 0.07, 2200, 'bandpass', 0.34, this.seGain);
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(215, now + 0.025);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.1);
+        g.gain.setValueAtTime(0.36, now + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g); g.connect(this.seGain);
+        osc.start(now + 0.025); osc.stop(now + 0.12);
+      } else if (type === 'pass') {
+        [0, 0.08].forEach(dt => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(165, now + dt);
+          osc.frequency.exponentialRampToValueAtTime(75, now + dt + 0.055);
+          g.gain.setValueAtTime(0.22, now + dt);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dt + 0.065);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + dt); osc.stop(now + dt + 0.07);
+        });
+      } else if (type === 'clear') {
+        this.playNoiseBurst(now, 0.15, 1200, 'bandpass', 0.2, this.seGain);
+      } else if (type === 'eightCut') {
+        this.playNoiseBurst(now, 0.13, 3400, 'highpass', 0.34, this.seGain);
+        [784, 1046.5, 1568].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.035);
+          g.gain.setValueAtTime(0.22, now + i * 0.035);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.035 + 0.28);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.035); osc.stop(now + i * 0.035 + 0.3);
+        });
+      } else if (type === 'fiveSkip') {
+        [520, 780, 1170].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + i * 0.045);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.18, now + i * 0.045 + 0.07);
+          g.gain.setValueAtTime(0.2, now + i * 0.045);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.12);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.045); osc.stop(now + i * 0.045 + 0.14);
+        });
+      } else if (type === 'sevenPass') {
+        [587.33, 739.99, 880].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.05);
+          g.gain.setValueAtTime(0.2, now + i * 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.18);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.05); osc.stop(now + i * 0.05 + 0.2);
+        });
+      } else if (type === 'tenDiscard') {
+        this.playNoiseBurst(now, 0.14, 1800, 'bandpass', 0.3, this.seGain);
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+        g.gain.setValueAtTime(0.24, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(g); g.connect(this.seGain);
+        osc.start(now); osc.stop(now + 0.22);
+      } else if (type === 'revolution') {
+        const sub = this.ctx.createOscillator();
+        const sg = this.ctx.createGain();
+        sub.type = 'sawtooth';
+        sub.frequency.setValueAtTime(110, now);
+        sub.frequency.exponentialRampToValueAtTime(42, now + 0.5);
+        sg.gain.setValueAtTime(0.38, now);
+        sg.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        sub.connect(sg); sg.connect(this.seGain);
+        sub.start(now); sub.stop(now + 0.6);
+        [220, 329.63, 440, 554.37].forEach(f => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          const flt = this.ctx.createBiquadFilter();
+          osc.type = 'sawtooth';
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(1400, now);
+          osc.frequency.setValueAtTime(f, now + 0.05);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+          osc.connect(flt); flt.connect(g); g.connect(this.seGain);
+          osc.start(now + 0.04); osc.stop(now + 0.65);
+        });
+      } else if (type === 'shibari') {
+        [980, 1280].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(f, now + i * 0.05);
+          g.gain.setValueAtTime(0.11, now + i * 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.14);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.05); osc.stop(now + i * 0.05 + 0.16);
+        });
+      } else if (type === 'elevenBack') {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.24);
+        g.gain.setValueAtTime(0.24, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(g); g.connect(this.seGain);
+        osc.start(now); osc.stop(now + 0.3);
+      } else if (type === 'spade3') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.04);
+          g.gain.setValueAtTime(0.24, now + i * 0.04);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.04 + 0.3);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.04); osc.stop(now + i * 0.04 + 0.32);
+        });
+      } else if (type === 'foul') {
+        [240, 170].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, now + i * 0.1);
+          osc.frequency.linearRampToValueAtTime(f * 0.72, now + i * 0.1 + 0.26);
+          g.gain.setValueAtTime(0.22, now + i * 0.1);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.32);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.34);
+        });
+      } else if (type === 'win') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.06);
+          g.gain.setValueAtTime(0.22, now + i * 0.06);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.44);
+          osc.connect(g); g.connect(this.seGain);
+          osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.46);
+        });
+      }
+    }
+  };
+
+  /* =========================================================================
+     3. HIGH-DEFINITION SVG CARD RENDERER (54 UNIQUE CARDS + ORNATE BACK)
+     ========================================================================= */
+  const CardSVG = {
+    cache: {},
+
+    rankLabel(rank) {
+      if (rank === 11) return 'J';
+      if (rank === 12) return 'Q';
+      if (rank === 13) return 'K';
+      if (rank === 14) return 'A';
+      if (rank === 15) return '2';
+      return String(rank);
+    },
+
+    suitPath(suit) {
+      if (suit === 'S') return 'M0,-8 C-4,-2 -8,1 -8,4.2 C-8,6.7 -5.8,8 -3.5,8 C-1.8,8 -0.6,7.1 0,6 C0.6,7.1 1.8,8 3.5,8 C5.8,8 8,6.7 8,4.2 C8,1 4,-2 0,-8 Z M-1.4,5.5 L-3.2,10.5 L3.2,10.5 L1.4,5.5 Z';
+      if (suit === 'H') return 'M0,8.5 C-2,6 -8.2,1.8 -8.2,-3 C-8.2,-6.4 -5.5,-8.4 -3,-8.4 C-1.3,-8.4 -0.2,-7.3 0,-6 C0.2,-7.3 1.3,-8.4 3,-8.4 C5.5,-8.4 8.2,-6.4 8.2,-3 C8.2,1.8 2,6 0,8.5 Z';
+      if (suit === 'D') return 'M0,-9 L7.5,0 L0,9 L-7.5,0 Z';
+      return 'M0,-8.5 C2.7,-8.5 4.6,-6.6 4.6,-4.2 C4.6,-2.7 3.7,-1.5 2.5,-0.9 C4.5,-1.5 7.5,-0.2 7.5,2.6 C7.5,5.1 5.4,7 3.1,7 C1.6,7 0.5,6.2 0,5.2 C-0.5,6.2 -1.6,7 -3.1,7 C-5.4,7 -7.5,5.1 -7.5,2.6 C-7.5,-0.2 -4.5,-1.5 -2.5,-0.9 C-3.7,-1.5 -4.6,-2.7 -4.6,-4.2 C-4.6,-6.6 -2.7,-8.5 0,-8.5 Z M-1.3,4.8 L-3.1,10.4 L3.1,10.4 L1.3,4.8 Z';
+    },
+
+    pipCoords(num) {
+      const L = 34, C = 50, R = 66;
+      const T = 30, M = 70, B = 110;
+      switch (num) {
+        case 2: return [[C, T, 0], [C, B, 1]];
+        case 3: return [[C, T, 0], [C, M, 0], [C, B, 1]];
+        case 4: return [[L, T, 0], [R, T, 0], [L, B, 1], [R, B, 1]];
+        case 5: return [[L, T, 0], [R, T, 0], [C, M, 0], [L, B, 1], [R, B, 1]];
+        case 6: return [[L, T, 0], [R, T, 0], [L, M, 0], [R, M, 0], [L, B, 1], [R, B, 1]];
+        case 7: return [[L, T, 0], [R, T, 0], [C, 45, 0], [L, M, 0], [R, M, 0], [L, B, 1], [R, B, 1]];
+        case 8: return [[L, T, 0], [R, T, 0], [C, 45, 0], [L, M, 0], [R, M, 0], [C, 95, 1], [L, B, 1], [R, B, 1]];
+        case 9: return [[L, 28, 0], [R, 28, 0], [L, 54, 0], [R, 54, 0], [C, M, 0], [L, 86, 1], [R, 86, 1], [L, 112, 1], [R, 112, 1]];
+        case 10: return [[L, 28, 0], [R, 28, 0], [C, 41, 0], [L, 54, 0], [R, 54, 0], [L, 86, 1], [R, 86, 1], [C, 99, 1], [L, 112, 1], [R, 112, 1]];
+        default: return [[C, M, 0]];
+      }
+    },
+
+    getBackSVG() {
+      if (this.cache.BACK) return this.cache.BACK;
+      const svg = `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0.5" y="0.5" width="99" height="139" rx="7" fill="#f3eee0" stroke="#7c632b" stroke-width="1"/>
+        <rect x="4" y="4" width="92" height="132" rx="4.5" fill="url(#dfCardBackBg)" stroke="url(#dfCardBackGold)" stroke-width="1.5"/>
+        <rect x="8.5" y="8.5" width="83" height="123" rx="3" fill="none" stroke="url(#dfCardBackGold)" stroke-width="0.9" stroke-dasharray="3 1.5"/>
+        <path d="M12,18 Q18,12 26,12 M88,18 Q82,12 74,12 M12,122 Q18,128 26,128 M88,122 Q82,128 74,128" fill="none" stroke="#e3c068" stroke-width="1.3"/>
+        <polygon points="50,24 76,70 50,116 24,70" fill="rgba(218,178,86,0.12)" stroke="url(#dfCardBackGold)" stroke-width="1.3"/>
+        <polygon points="50,36 67,70 50,104 33,70" fill="none" stroke="#d8b35a" stroke-width="0.9"/>
+        <circle cx="50" cy="70" r="13" fill="#171c20" stroke="url(#dfCardBackGold)" stroke-width="1.4"/>
+        <polygon points="50,59 53,67 61,70 53,73 50,81 47,73 39,70 47,67" fill="url(#dfCardBackGold)"/>
+        <circle cx="50" cy="24" r="2.2" fill="#f2d27d"/><circle cx="50" cy="116" r="2.2" fill="#f2d27d"/>
+      </svg>`;
+      this.cache.BACK = svg;
+      return svg;
+    },
+
+    getCardSVG(card) {
+      if (this.cache[card.id]) return this.cache[card.id];
+      let svg = '';
+      if (card.isJoker) {
+        const isRed = card.jokerColor === 'red';
+        const mainC = isRed ? '#c2242c' : '#1b2229';
+        const accC = isRed ? '#d4a135' : '#c89e40';
+        svg = `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.8" y="0.8" width="98.4" height="138.4" rx="7" fill="url(#${isRed ? 'dfJkRedBg' : 'dfJkBlkBg'})" stroke="#c6bba4" stroke-width="1.2"/>
+          <rect x="7" y="7" width="86" height="126" rx="4" fill="none" stroke="${accC}" stroke-width="1.2"/>
+          <g font-family="Georgia,serif" font-weight="900" font-size="9.5" fill="${mainC}" text-anchor="middle">
+            <text x="14" y="21">J</text><text x="14" y="30">O</text><text x="14" y="39">K</text><text x="14" y="48">E</text><text x="14" y="57">R</text>
+          </g>
+          <g transform="rotate(180 50 70)" font-family="Georgia,serif" font-weight="900" font-size="9.5" fill="${mainC}" text-anchor="middle">
+            <text x="14" y="21">J</text><text x="14" y="30">O</text><text x="14" y="39">K</text><text x="14" y="48">E</text><text x="14" y="57">R</text>
+          </g>
+          <circle cx="50" cy="70" r="24" fill="${isRed ? 'rgba(194,36,44,0.08)' : 'rgba(27,34,41,0.08)'}" stroke="${accC}" stroke-width="1.4"/>
+          <path d="M30,78 C32,58 38,48 44,56 L50,40 L56,56 C62,48 68,58 70,78 Z" fill="${mainC}" stroke="${accC}" stroke-width="1.5"/>
+          <circle cx="32" cy="56" r="3.4" fill="${accC}"/>
+          <circle cx="50" cy="38" r="3.8" fill="${accC}"/>
+          <circle cx="68" cy="56" r="3.4" fill="${accC}"/>
+          <rect x="31" y="77" width="38" height="7" rx="3" fill="${accC}"/>
+          <path d="M38,90 Q50,101 62,90" fill="none" stroke="${mainC}" stroke-width="2.4" stroke-linecap="round"/>
+          <polygon points="50,62 52.5,68 58.5,69 54,73 55.2,79 50,76 44.8,79 46,73 41.5,69 47.5,68" fill="#fff3c4"/>
+        </svg>`;
+      } else {
+        const isRed = (card.suit === 'H' || card.suit === 'D');
+        const col = isRed ? '#c42129' : '#181e24';
+        const label = this.rankLabel(card.rank);
+        const sPath = this.suitPath(card.suit);
+        const displayNum = (card.rank === 15) ? 2 : card.rank;
+
+        let centerArt = '';
+        if (card.rank === 14) {
+          if (card.suit === 'S') {
+            centerArt = `
+              <g transform="translate(50,70) scale(2.85)">
+                <path d="${sPath}" fill="${col}"/>
+                <path d="M0,-5 C-2,-1 -4,1 -4,3 C-4,4.2 -2.8,5 -1.6,5 C-0.7,5 -0.2,4.5 0,4 C0.2,4.5 0.7,5 1.6,5 C2.8,5 4,4.2 4,3 C4,1 2,-1 0,-5 Z" fill="none" stroke="#d8b051" stroke-width="0.45"/>
+              </g>
+              <circle cx="50" cy="70" r="3.2" fill="#e8c76c"/>`;
+          } else {
+            centerArt = `<g transform="translate(50,70) scale(2.55)"><path d="${sPath}" fill="${col}"/></g>`;
+          }
+        } else if (card.rank >= 11 && card.rank <= 13) {
+          const robeColor = isRed ? '#a8222a' : '#203652';
+          const trimColor = '#d6ab45';
+          const crownSvg = card.rank === 13
+            ? `<path d="M36,53 L39,40 L45,47 L50,37 L55,47 L61,40 L64,53 Z" fill="${trimColor}" stroke="#5b4010" stroke-width="1"/>`
+            : card.rank === 12
+              ? `<path d="M38,53 L42,41 L50,48 L58,41 L62,53 Z" fill="${trimColor}" stroke="#5b4010" stroke-width="1"/><circle cx="42" cy="40" r="2" fill="#fff0b8"/><circle cx="50" cy="45" r="2.2" fill="#fff0b8"/><circle cx="58" cy="40" r="2" fill="#fff0b8"/>`
+              : `<path d="M38,52 Q50,39 62,52 Z" fill="${robeColor}" stroke="${trimColor}" stroke-width="1.3"/><circle cx="50" cy="42" r="2.5" fill="${trimColor}"/>`;
+          centerArt = `
+            <rect x="23" y="21" width="54" height="98" rx="3" fill="#f7f2e4" stroke="${trimColor}" stroke-width="1.3"/>
+            <rect x="26" y="24" width="48" height="92" rx="2" fill="none" stroke="${col}" stroke-width="0.6" opacity="0.4"/>
+            <path d="M27,92 Q50,75 73,92 L73,115 L27,115 Z" fill="${robeColor}"/>
+            <path d="M34,89 L50,104 L66,89" fill="none" stroke="${trimColor}" stroke-width="2.2"/>
+            <circle cx="50" cy="67" r="12" fill="#f5dec4" stroke="#8c6d4f" stroke-width="0.9"/>
+            ${crownSvg}
+            <circle cx="46" cy="66" r="1.2" fill="#222"/><circle cx="54" cy="66" r="1.2" fill="#222"/>
+            <path d="M46,72 Q50,74.5 54,72" fill="none" stroke="#6b4b34" stroke-width="1.1"/>
+            <g transform="translate(50,104) scale(0.95)"><path d="${sPath}" fill="${trimColor}"/></g>
+            <g transform="translate(33,34) scale(0.7)"><path d="${sPath}" fill="${col}"/></g>
+            <g transform="translate(67,106) rotate(180) scale(0.7)"><path d="${sPath}" fill="${col}"/></g>`;
+        } else {
+          const coords = this.pipCoords(displayNum);
+          const pipScale = displayNum >= 9 ? 0.96 : 1.08;
+          centerArt = coords.map(([x, y, flip]) =>
+            `<g transform="translate(${x},${y}) ${flip ? 'rotate(180)' : ''} scale(${pipScale})"><path d="${sPath}" fill="${col}"/></g>`
+          ).join('');
+        }
+
+        const fontSize = label === '10' ? 16.5 : 18.5;
+        svg = `<svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0.8" y="0.8" width="98.4" height="138.4" rx="7" fill="url(#dfCardIvory)" stroke="#c9bfa9" stroke-width="1.2"/>
+          <g fill="${col}">
+            <text x="13" y="22.5" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="${fontSize}" text-anchor="middle" letter-spacing="-0.8">${label}</text>
+            <g transform="translate(13,35) scale(0.72)"><path d="${sPath}"/></g>
+          </g>
+          <g transform="rotate(180 50 70)" fill="${col}">
+            <text x="13" y="22.5" font-family="Georgia,'Times New Roman',serif" font-weight="900" font-size="${fontSize}" text-anchor="middle" letter-spacing="-0.8">${label}</text>
+            <g transform="translate(13,35) scale(0.72)"><path d="${sPath}"/></g>
+          </g>
+          ${centerArt}
+        </svg>`;
+      }
+      this.cache[card.id] = svg;
+      return svg;
+    }
+  };
+
+  /* =========================================================================
+     4. CORE DAIFUGO RULES ENGINE (12 RULES + 54-CARD INTEGRITY)
+     ========================================================================= */
+  function createDeck() {
+    const deck = [];
+    for (const s of SUITS) {
+      for (let r = 3; r <= 15; r++) {
+        deck.push({ id: s + r, suit: s, rank: r, isJoker: false });
+      }
+    }
+    deck.push({ id: 'JK1', suit: 'JK', rank: 16, isJoker: true, jokerColor: 'red' });
+    deck.push({ id: 'JK2', suit: 'JK', rank: 16, isJoker: true, jokerColor: 'black' });
+    return deck;
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function cardStrength(rank, isJoker, isReversed) {
+    if (isJoker) return 16;
+    return isReversed ? (18 - rank) : rank;
+  }
+
+  function getCombinations(arr, k) {
+    const result = [];
+    function helper(start, combo) {
+      if (combo.length === k) {
+        result.push(combo.slice());
+        return;
+      }
+      for (let i = start; i < arr.length; i++) {
+        combo.push(arr[i]);
+        helper(i + 1, combo);
+        combo.pop();
+      }
+    }
+    helper(0, []);
+    return result;
+  }
+
+  function analyzeCards(cards, rules, isReversed, tableTop) {
+    const n = cards.length;
+    if (n === 0) return [];
+    const jokers = cards.filter(c => c.isJoker);
+    const nonJokers = cards.filter(c => !c.isJoker);
+    const jCount = jokers.length;
+    const candidates = [];
+
+    // 1. Single
+    if (n === 1) {
+      const c = cards[0];
+      const isSpade3Return = Boolean(
+        rules.spade3 && tableTop && tableTop.count === 1 && tableTop.isAllJokers &&
+        !c.isJoker && c.suit === 'S' && c.rank === 3
+      );
+      candidates.push({
+        type: 'single',
+        count: 1,
+        cards: cards.slice(),
+        startRank: c.rank,
+        endRank: c.rank,
+        strength: cardStrength(c.rank, c.isJoker, isReversed),
+        suits: c.isJoker ? ['JK'] : [c.suit],
+        isAllJokers: c.isJoker,
+        contains8: !c.isJoker && c.rank === 8,
+        contains11: !c.isJoker && c.rank === 11,
+        fiveCount: (!c.isJoker && c.rank === 5) ? 1 : 0,
+        sevenCount: (!c.isJoker && c.rank === 7) ? 1 : 0,
+        tenCount: (!c.isJoker && c.rank === 10) ? 1 : 0,
+        triggersRevolution: false,
+        isSpade3Return,
+        hasRank15: !c.isJoker && c.rank === 15,
+        hasRank3: !c.isJoker && c.rank === 3,
+        hasJoker: c.isJoker
+      });
+      return candidates;
+    }
+
+    // 2. Group (same rank, n >= 2, Joker substitutes count toward fiveCount/sevenCount/tenCount!)
+    if (nonJokers.length === 0) {
+      candidates.push({
+        type: 'group',
+        count: n,
+        cards: cards.slice(),
+        startRank: 16,
+        endRank: 16,
+        strength: 16,
+        suits: Array(n).fill('JK'),
+        isAllJokers: true,
+        contains8: false,
+        contains11: false,
+        fiveCount: 0,
+        sevenCount: 0,
+        tenCount: 0,
+        triggersRevolution: Boolean(rules.revolution && n >= 4),
+        isSpade3Return: false,
+        hasRank15: false,
+        hasRank3: false,
+        hasJoker: true
+      });
+    } else {
+      const rankSet = new Set(nonJokers.map(c => c.rank));
+      if (rankSet.size === 1) {
+        const r = nonJokers[0].rank;
+        const suitsSorted = nonJokers.map(c => c.suit).sort().concat(Array(jCount).fill('JK'));
+        candidates.push({
+          type: 'group',
+          count: n,
+          cards: cards.slice(),
+          startRank: r,
+          endRank: r,
+          strength: cardStrength(r, false, isReversed),
+          suits: suitsSorted,
+          isAllJokers: false,
+          contains8: r === 8,
+          contains11: r === 11,
+          fiveCount: (r === 5) ? n : 0,
+          sevenCount: (r === 7) ? n : 0,
+          tenCount: (r === 10) ? n : 0,
+          triggersRevolution: Boolean(rules.revolution && n >= 4),
+          isSpade3Return: false,
+          hasRank15: r === 15,
+          hasRank3: r === 3,
+          hasJoker: jCount > 0
+        });
+      }
+    }
+
+    // 3. Stairs (same suit, n >= 3)
+    if (rules.stairs && n >= 3 && nonJokers.length >= 1) {
+      const suitSet = new Set(nonJokers.map(c => c.suit));
+      if (suitSet.size === 1) {
+        const njRanks = nonJokers.map(c => c.rank).sort((a, b) => a - b);
+        if (new Set(njRanks).size === njRanks.length) {
+          const suit = nonJokers[0].suit;
+          const minR = njRanks[0];
+          const maxR = njRanks[njRanks.length - 1];
+          const gaps = (maxR - minR + 1) - njRanks.length;
+          if (gaps <= jCount) {
+            const rem = jCount - gaps;
+            for (let lowExtra = 0; lowExtra <= rem; lowExtra++) {
+              const highExtra = rem - lowExtra;
+              const startR = minR - lowExtra;
+              const endR = maxR + highExtra;
+              if (startR >= 3 && endR <= 15 && (endR - startR + 1) === n) {
+                const strength = isReversed ? (18 - endR) : startR;
+                candidates.push({
+                  type: 'stairs',
+                  count: n,
+                  cards: cards.slice(),
+                  startRank: startR,
+                  endRank: endR,
+                  strength,
+                  suits: [suit],
+                  isAllJokers: false,
+                  contains8: (startR <= 8 && 8 <= endR),
+                  contains11: (startR <= 11 && 11 <= endR),
+                  fiveCount: (startR <= 5 && 5 <= endR) ? 1 : 0,
+                  sevenCount: (startR <= 7 && 7 <= endR) ? 1 : 0,
+                  tenCount: (startR <= 10 && 10 <= endR) ? 1 : 0,
+                  triggersRevolution: Boolean(rules.revolution && n >= 4),
+                  isSpade3Return: false,
+                  hasRank15: (endR === 15),
+                  hasRank3: (startR === 3),
+                  hasJoker: jCount > 0
+                });
+              }
+            }
+          }
+        }
+      }
+    }
+    return candidates;
+  }
+
+  function matchesSuitLock(move, suitLock) {
+    if (!suitLock) return true;
+    if (move.type === 'stairs') return move.suits[0] === suitLock[0];
+    const req = suitLock.slice();
+    let jkCount = 0;
+    for (const s of move.suits) {
+      if (s === 'JK') {
+        jkCount++;
+      } else {
+        const idx = req.indexOf(s);
+        if (idx === -1) return false;
+        req.splice(idx, 1);
+      }
+    }
+    return req.length === jkCount;
+  }
+
+  function effectiveMoveStrength(move, isReversed) {
+    if (move.type === 'stairs') {
+      return isReversed ? (18 - move.endRank) : move.startRank;
+    }
+    return cardStrength(move.startRank, move.isAllJokers, isReversed);
+  }
+
+  function canPlayMove(move, st) {
+    const top = st.tableTop;
+    if (!top) return true;
+    if (move.isSpade3Return) return true;
+    if (move.type !== top.type || move.count !== top.count) return false;
+    if (st.suitLock && !matchesSuitLock(move, st.suitLock)) return false;
+    const isRev = st.revolution !== st.elevenBack;
+    const prevStr = effectiveMoveStrength(top, isRev);
+    const currStr = effectiveMoveStrength(move, isRev);
+    if (st.gekiLock) return currStr === prevStr + 1;
+    return currStr > prevStr;
+  }
+
+  function isFoulFinish(move, handLen, rules, isReversed) {
+    if (!rules.foulFinish || move.count !== handLen) return false;
+    if (move.hasJoker) return true;
+    if (rules.eightCut && move.contains8) return true;
+    if (rules.spade3 && move.isSpade3Return) return true;
+    if (!isReversed && move.hasRank15) return true;
+    if (isReversed && move.hasRank3) return true;
+    return false;
+  }
+
+  function getBestMoveForSelection(selectedCards, st, handLen) {
+    const isRev = st.revolution !== st.elevenBack;
+    const cands = analyzeCards(selectedCards, st.rules, isRev, st.tableTop)
+      .filter(m => canPlayMove(m, st));
+    if (cands.length === 0) return null;
+    if (cands.length === 1) return cands[0];
+    cands.sort((a, b) => {
+      const fa = isFoulFinish(a, handLen, st.rules, isRev) ? 1 : 0;
+      const fb = isFoulFinish(b, handLen, st.rules, isRev) ? 1 : 0;
+      if (fa !== fb) return fa - fb;
+      const ea = (st.rules.eightCut && a.contains8) ? 1 : 0;
+      const eb = (st.rules.eightCut && b.contains8) ? 1 : 0;
+      if (ea !== eb) return eb - ea;
+      return b.strength - a.strength;
+    });
+    return cands[0];
+  }
+
+  function generateAllLegalMoves(hand, st) {
+    const rules = st.rules;
+    const top = st.tableTop;
+    const isRev = st.revolution !== st.elevenBack;
+    const legal = [];
+    const jokers = hand.filter(c => c.isJoker);
+    const nonJokers = hand.filter(c => !c.isJoker);
+
+    function tryAdd(cards) {
+      const cands = analyzeCards(cards, rules, isRev, top);
+      for (const m of cands) {
+        if (canPlayMove(m, st)) legal.push(m);
+      }
+    }
+
+    if (!top || top.type === 'single') {
+      for (const c of hand) tryAdd([c]);
+    }
+
+    if (!top || top.type === 'group') {
+      const byRank = {};
+      for (const c of nonJokers) {
+        if (!byRank[c.rank]) byRank[c.rank] = [];
+        byRank[c.rank].push(c);
+      }
+      const targetN = top ? top.count : null;
+      for (const rKey of Object.keys(byRank)) {
+        const rcards = byRank[rKey];
+        const maxN = rcards.length + jokers.length;
+        const startN = targetN || 2;
+        const endN = targetN || maxN;
+        for (let n = startN; n <= endN; n++) {
+          if (n < 2 || n > maxN) continue;
+          const minK = Math.max(1, n - jokers.length);
+          const maxK = Math.min(rcards.length, n);
+          for (let k = minK; k <= maxK; k++) {
+            const jNeed = n - k;
+            const combs = getCombinations(rcards, k);
+            for (const comb of combs) {
+              tryAdd(comb.concat(jokers.slice(0, jNeed)));
+            }
+          }
+        }
+      }
+      if (jokers.length === 2 && (!targetN || targetN === 2)) {
+        tryAdd(jokers.slice(0, 2));
+      }
+    }
+
+    if (rules.stairs && (!top || top.type === 'stairs')) {
+      const bySuit = {};
+      for (const c of nonJokers) {
+        if (!bySuit[c.suit]) bySuit[c.suit] = [];
+        bySuit[c.suit].push(c);
+      }
+      const targetN = top ? top.count : null;
+      for (const s of Object.keys(bySuit)) {
+        const byR = {};
+        for (const c of bySuit[s]) byR[c.rank] = c;
+        const maxN = Math.min(13, bySuit[s].length + jokers.length);
+        const startN = targetN || 3;
+        const endN = targetN || maxN;
+        for (let n = startN; n <= endN; n++) {
+          if (n < 3 || n > maxN) continue;
+          for (let startR = 3; startR <= 16 - n; startR++) {
+            const present = [];
+            let missing = 0;
+            for (let r = startR; r < startR + n; r++) {
+              if (byR[r]) present.push(byR[r]);
+              else missing++;
+            }
+            if (present.length >= 1 && missing <= jokers.length) {
+              const combo = present.concat(jokers.slice(0, missing));
+              const cands = analyzeCards(combo, rules, isRev, top);
+              for (const m of cands) {
+                if (m.type === 'stairs' && m.startRank === startR && canPlayMove(m, st)) {
+                  legal.push(m);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    return legal;
+  }
+
+  function pickWeakestCards(hand, count, isReversed, allowStrong) {
+    const k = Math.min(count, hand.length);
+    if (k <= 0) return [];
+    const rankCounts = {};
+    for (const c of hand) {
+      if (!c.isJoker) rankCounts[c.rank] = (rankCounts[c.rank] || 0) + 1;
+    }
+    const ordered = hand.slice().sort((a, b) => {
+      const sa = cardStrength(a.rank, a.isJoker, isReversed) +
+                 (a.rank === 8 ? 12 : 0) +
+                 (a.id === 'S3' ? 7 : 0) +
+                 ((!a.isJoker && (rankCounts[a.rank] || 0) > 1) ? 5 : 0);
+      const sb = cardStrength(b.rank, b.isJoker, isReversed) +
+                 (b.rank === 8 ? 12 : 0) +
+                 (b.id === 'S3' ? 7 : 0) +
+                 ((!b.isJoker && (rankCounts[b.rank] || 0) > 1) ? 5 : 0);
+      return sa - sb;
+    });
+    if (allowStrong || k >= hand.length) return ordered.slice(0, k);
+    const res = [];
+    for (const c of ordered) {
+      if (res.length >= k) break;
+      if (c.isJoker) continue;
+      if ((!isReversed && c.rank >= 14) || (isReversed && c.rank <= 4)) continue;
+      if (c.rank === 8) continue;
+      res.push(c);
+    }
+    return res;
+  }
+
+  const CPU_LEVEL_META = {
+    weak: { label: '弱', desc: 'ビギナー（ランダム寄り・組み合わせ崩し）' },
+    normal: { label: '普通', desc: 'スタンダード（標準的な打ち回し）' },
+    strong: { label: '強', desc: 'タクティカル（手数最小化・切り札温存）' },
+    ultimate: { label: '最強', desc: 'ガチAI（カウンティング・必勝読み切り・徹底妨害）' }
+  };
+
+  /* =========================================================================
+     4B. 4-TIER CPU AI ENGINE (WEAK / NORMAL / STRONG / ULTIMATE)
+     ========================================================================= */
+
+  // Count all seen/known cards (tablePile + discardPile + self hand)
+  function getCardCountingInfo(hand, st) {
+    const seenIds = new Set();
+    for (const c of hand) seenIds.add(c.id);
+    for (const item of st.tablePile) seenIds.add(item.card.id);
+    for (const c of st.discardPile) seenIds.add(c.id);
+
+    const unseen = [];
+    let unseenJokers = 0;
+    let unseenS3 = false;
+    const unseenByRank = {};
+    const unseenBySuitRank = {};
+
+    for (const s of SUITS) {
+      unseenBySuitRank[s] = new Set();
+      for (let r = 3; r <= 15; r++) {
+        const id = s + r;
+        if (!seenIds.has(id)) {
+          const c = { id, suit: s, rank: r, isJoker: false };
+          unseen.push(c);
+          unseenByRank[r] = (unseenByRank[r] || 0) + 1;
+          unseenBySuitRank[s].add(r);
+          if (id === 'S3') unseenS3 = true;
+        }
+      }
+    }
+    if (!seenIds.has('JK1')) { unseen.push({ id: 'JK1', suit: 'JK', rank: 16, isJoker: true }); unseenJokers++; }
+    if (!seenIds.has('JK2')) { unseen.push({ id: 'JK2', suit: 'JK', rank: 16, isJoker: true }); unseenJokers++; }
+
+    return {
+      seenIds,
+      unseen,
+      unseenJokers,
+      unseenS3,
+      unseenByRank,
+      unseenBySuitRank
+    };
+  }
+
+  // Exact check: Can ANY active opponent beat `move` on the current table (or if led on empty table)?
+  function isGuaranteedClearMove(move, handAfter, st, countInfo, isRevAfter) {
+    const rules = st.rules;
+    // Instant table-clearing specials
+    if (move.isSpade3Return) return true;
+    if (rules.eightCut && move.contains8) return true;
+
+    // 5-skip that lands right back on the mover clears the table
+    if (rules.fiveSkip && move.fiveCount > 0) {
+      const act = activePlayers();
+      const postAct = handAfter.length === 0 ? act.filter(p => p !== st.turn) : act;
+      if (postAct.length <= 1) return true;
+      const ordered = [];
+      for (let off = 1; off <= 4; off++) {
+        const cand = (st.turn + off) % 4;
+        if (postAct.includes(cand)) ordered.push(cand);
+      }
+      if (ordered.length > 0 && ordered[move.fiveCount % ordered.length] === st.turn) return true;
+    }
+
+    const act = activePlayers();
+    const oppMaxCards = Math.max(0, ...act.filter(p => p !== st.turn).map(p => st.hands[p].length));
+    if (oppMaxCards < move.count) return true;
+
+    // Compute suitLock / gekiLock that will apply to the NEXT player after `move`
+    const isRevBefore = st.revolution !== st.elevenBack;
+    let nextSuitLock = st.suitLock ? st.suitLock.slice() : null;
+    let nextGekiLock = st.gekiLock;
+    if (rules.shibari && st.tableTop && !move.isSpade3Return && !st.tableTop.isAllJokers && !move.isAllJokers) {
+      let sameS = false;
+      let lval = null;
+      if (st.tableTop.type === 'stairs' && move.type === 'stairs' && st.tableTop.suits[0] === move.suits[0]) {
+        sameS = true; lval = [move.suits[0]];
+      } else if (!st.tableTop.hasJoker && !move.hasJoker) {
+        const pS = st.tableTop.suits.slice().sort().join(',');
+        const cS = move.suits.slice().sort().join(',');
+        if (pS === cS) { sameS = true; lval = move.suits.slice().sort(); }
+      }
+      if (sameS) {
+        if (!nextSuitLock) nextSuitLock = lval;
+        if (rules.gekiShibari && !nextGekiLock && move.strength === effectiveMoveStrength(st.tableTop, isRevBefore) + 1) {
+          nextGekiLock = true;
+        }
+      }
+    }
+
+    const mStr = effectiveMoveStrength(move, isRevAfter);
+    const jkUnseen = countInfo.unseenJokers;
+
+    if (move.type === 'single') {
+      // Single Joker can ONLY be beaten by S3 if rules.spade3 is ON and S3 is unseen
+      if (move.isAllJokers) {
+        return !(rules.spade3 && countInfo.unseenS3);
+      }
+      // If any Joker is unseen, an opponent could play a single Joker
+      if (jkUnseen > 0) return false;
+      // Check if any unseen single non-joker beats mStr (respecting suitLock & gekiLock)
+      for (const c of countInfo.unseen) {
+        if (c.isJoker) continue;
+        if (nextSuitLock && c.suit !== nextSuitLock[0]) continue;
+        const cs = cardStrength(c.rank, false, isRevAfter);
+        if (nextGekiLock ? (cs === mStr + 1) : (cs > mStr)) return false;
+      }
+      return true;
+    }
+
+    if (move.type === 'group') {
+      const n = move.count;
+      if (move.isAllJokers) return true; // 2 Jokers cannot be beaten
+      // Check if unseen cards can form an n-card group stronger than mStr
+      for (let r = 3; r <= 15; r++) {
+        const cs = cardStrength(r, false, isRevAfter);
+        if (nextGekiLock ? (cs !== mStr + 1) : (cs <= mStr)) continue;
+        if (nextSuitLock) {
+          // Every non-joker suit in nextSuitLock must be available in unseen, plus enough Jokers
+          let avail = 0;
+          for (const s of nextSuitLock) {
+            if (countInfo.unseenBySuitRank[s].has(r)) avail++;
+          }
+          if (avail + jkUnseen >= n) return false;
+        } else {
+          const avail = (countInfo.unseenByRank[r] || 0) + jkUnseen;
+          if (avail >= n) return false;
+        }
+      }
+      if (jkUnseen >= n && !nextSuitLock && !nextGekiLock) return false;
+      return true;
+    }
+
+    if (move.type === 'stairs') {
+      const n = move.count;
+      const suitsToCheck = nextSuitLock ? [nextSuitLock[0]] : SUITS;
+      for (const s of suitsToCheck) {
+        const sSet = countInfo.unseenBySuitRank[s];
+        for (let sr = 3; sr <= 16 - n; sr++) {
+          const er = sr + n - 1;
+          const cs = isRevAfter ? (18 - er) : sr;
+          if (nextGekiLock ? (cs !== mStr + 1) : (cs <= mStr)) continue;
+          let pres = 0;
+          for (let r = sr; r <= er; r++) if (sSet.has(r)) pres++;
+          if (pres >= 1 && (n - pres) <= jkUnseen) return false;
+        }
+      }
+      return true;
+    }
+    return false;
+  }
+
+  const _partCache = new Map();
+
+  // Evaluate optimal partition of `hand` into disjoint plays -> { minTurns, controlCount, weakPlays }
+  function evaluateHandPartition(hand, st, countInfo, isRev) {
+    const n = hand.length;
+    if (n === 0) return { minTurns: 0, controlCount: 0, weakPlays: 0 };
+    const cacheKey = (isRev ? '1:' : '0:') + (countInfo ? 'U:' : 'S:') + hand.map(c => c.id).join(',');
+    const cached = _partCache.get(cacheKey);
+    if (cached) return cached;
+    if (_partCache.size > 600) _partCache.clear();
+
+    const emptyState = {
+      rules: st.rules,
+      tableTop: null,
+      revolution: isRev,
+      elevenBack: false,
+      suitLock: null,
+      gekiLock: false,
+      turn: st.turn,
+      hands: st.hands
+    };
+
+    // Build candidate multi-card plays (stairs & groups) + singletons
+    const multiMoves = [];
+    const jokers = hand.filter(c => c.isJoker);
+    const nonJokers = hand.filter(c => !c.isJoker);
+
+    // Candidate groups (ranks with >= 2 cards, or 1 card + joker)
+    const byRank = {};
+    for (const c of nonJokers) {
+      if (!byRank[c.rank]) byRank[c.rank] = [];
+      byRank[c.rank].push(c);
+    }
+    for (const rKey of Object.keys(byRank)) {
+      const rc = byRank[rKey];
+      if (rc.length >= 2) {
+        const cands = analyzeCards(rc, st.rules, isRev, null);
+        if (cands[0]) multiMoves.push(cands[0]);
+      }
+      if (jokers.length >= 1 && rc.length >= 1 && rc.length + 1 >= 3) {
+        const cands = analyzeCards(rc.concat([jokers[0]]), st.rules, isRev, null);
+        if (cands[0]) multiMoves.push(cands[0]);
+      }
+    }
+
+    // Candidate stairs
+    if (st.rules.stairs) {
+      const bySuit = {};
+      for (const c of nonJokers) {
+        if (!bySuit[c.suit]) bySuit[c.suit] = [];
+        bySuit[c.suit].push(c);
+      }
+      for (const s of Object.keys(bySuit)) {
+        const sc = bySuit[s].slice().sort((a, b) => a.rank - b.rank);
+        const byR = {};
+        for (const c of sc) byR[c.rank] = c;
+        for (let len = Math.min(5, sc.length + jokers.length); len >= 3; len--) {
+          for (let sr = 3; sr <= 16 - len; sr++) {
+            const pres = [];
+            let miss = 0;
+            for (let r = sr; r < sr + len; r++) {
+              if (byR[r]) pres.push(byR[r]);
+              else miss++;
+            }
+            if (pres.length >= 2 && miss <= jokers.length) {
+              const combo = pres.concat(jokers.slice(0, miss));
+              const cands = analyzeCards(combo, st.rules, isRev, null);
+              for (const m of cands) {
+                if (m.type === 'stairs' && m.startRank === sr) multiMoves.push(m);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    let bestEval = null;
+    let nodes = 0;
+
+    function scoreRemainingSingles(remCards) {
+      let turns = 0;
+      let controls = 0;
+      for (const c of remCards) {
+        turns++;
+        const m = analyzeCards([c], st.rules, isRev, null)[0];
+        if (countInfo && isGuaranteedClearMove(m, [], emptyState, countInfo, isRev)) {
+          controls++;
+        } else {
+          const s = cardStrength(c.rank, c.isJoker, isRev);
+          if (c.isJoker || s >= 15 || (st.rules.eightCut && !c.isJoker && c.rank === 8)) {
+            controls++;
+          }
+        }
+      }
+      return { turns, controls };
+    }
+
+    function dfs(rem, idx, turnsSoFar, controlsSoFar) {
+      nodes++;
+      if (nodes > 24) return;
+      const tail = scoreRemainingSingles(rem);
+      const totalTurns = turnsSoFar + tail.turns;
+      const totalControls = controlsSoFar + tail.controls;
+      const weakPlays = Math.max(0, totalTurns - totalControls);
+
+      if (!bestEval || weakPlays < bestEval.weakPlays || (weakPlays === bestEval.weakPlays && totalTurns < bestEval.minTurns)) {
+        bestEval = { minTurns: totalTurns, controlCount: totalControls, weakPlays };
+      }
+
+      if (rem.length < 2) return;
+      const remIds = new Set(rem.map(c => c.id));
+      for (let i = idx; i < multiMoves.length; i++) {
+        const m = multiMoves[i];
+        if (m.cards.length > rem.length) continue;
+        let ok = true;
+        for (const c of m.cards) { if (!remIds.has(c.id)) { ok = false; break; } }
+        if (!ok) continue;
+        const mSet = new Set(m.cards.map(c => c.id));
+        const nextRem = rem.filter(c => !mSet.has(c.id));
+        const isCtrl = (countInfo && isGuaranteedClearMove(m, nextRem, emptyState, countInfo, isRev)) ||
+                       (st.rules.eightCut && m.contains8) || m.triggersRevolution || m.strength >= 14;
+        dfs(nextRem, i + 1, turnsSoFar + 1, controlsSoFar + (isCtrl ? 1 : 0));
+      }
+    }
+
+    dfs(hand, 0, 0, 0);
+    const out = bestEval || { minTurns: n, controlCount: 0, weakPlays: n };
+    _partCache.set(cacheKey, out);
+    return out;
+  }
+
+  // Endgame solver for Ultimate AI: finds a 100% forced non-foul win sequence when hand.length <= 7
+  function solveEndgameWinMove(hand, st, countInfo) {
+    if (!hand || hand.length === 0 || hand.length > 6) return null;
+    let visited = 0;
+
+    function search(curHand, curTop, curRev, cur11, curSuitLock, curGekiLock, depth) {
+      visited++;
+      if (visited > 45 || depth > 6) return null;
+
+      const simState = {
+        rules: st.rules,
+        tableTop: curTop,
+        revolution: curRev,
+        elevenBack: cur11,
+        suitLock: curSuitLock,
+        gekiLock: curGekiLock,
+        turn: st.turn,
+        hands: st.hands
+      };
+      const isRevNow = curRev !== cur11;
+      const legal = generateAllLegalMoves(curHand, simState);
+      if (legal.length === 0) return null;
+
+      // Prioritize larger plays & guaranteed clearers first
+      legal.sort((a, b) => b.count - a.count || b.strength - a.strength);
+
+      for (const m of legal) {
+        const foul = isFoulFinish(m, curHand.length, st.rules, isRevNow);
+        if (foul) continue;
+
+        const mIds = new Set(m.cards.map(c => c.id));
+        let remHand = curHand.filter(c => !mIds.has(c.id));
+
+        // Direct finish!
+        if (remHand.length === 0) {
+          return m;
+        }
+
+        const nextRev = m.triggersRevolution ? !curRev : curRev;
+        const next11 = (st.rules.elevenBack && m.contains11) ? !cur11 : cur11;
+        const isRevAfter = nextRev !== next11;
+
+        // Simulate 7-pass / 10-discard shedding weakest non-foul-leaving cards
+        if (st.rules.sevenPass && m.sevenCount > 0 && remHand.length > 0) {
+          const giveCnt = Math.min(m.sevenCount, remHand.length);
+          const give = pickWeakestCards(remHand, giveCnt, isRevAfter, true);
+          const gIds = new Set(give.map(c => c.id));
+          remHand = remHand.filter(c => !gIds.has(c.id));
+          if (remHand.length === 0) return m;
+        }
+        if (st.rules.tenDiscard && m.tenCount > 0 && remHand.length > 0) {
+          const discCnt = Math.min(m.tenCount, remHand.length);
+          const disc = pickWeakestCards(remHand, discCnt, isRevAfter, true);
+          const dIds = new Set(disc.map(c => c.id));
+          remHand = remHand.filter(c => !dIds.has(c.id));
+          if (remHand.length === 0) return m;
+        }
+
+        // Can this move guarantee that we keep the lead (cleared table or un-beatable)?
+        const tempState = { ...simState, tableTop: curTop, revolution: curRev, elevenBack: cur11 };
+        if (isGuaranteedClearMove(m, remHand, tempState, countInfo, isRevAfter)) {
+          // Next move starts on an empty table (11-back resets when table clears)
+          const sub = search(remHand, null, nextRev, false, null, false, depth + 1);
+          if (sub) return m;
+        }
+      }
+      return null;
+    }
+
+    try {
+      return search(hand, st.tableTop, st.revolution, st.elevenBack, st.suitLock, st.gekiLock, 0);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  // Helper: Select optimal k-card subset to remove from `hand` (for Strong/Ultimate 7-pass, 10-discard, Exchange)
+  function chooseOptimalRemovalSubset(hand, count, st, isRev, mode, targetPlayer) {
+    _partCache.clear();
+    const k = Math.min(count, hand.length);
+    if (k <= 0) return [];
+    if (k >= hand.length) return hand.slice();
+
+    const level = st.cpuLevel || 'strong';
+    if (level === 'weak') {
+      // Beginner picks almost randomly (just avoids double-joker dump)
+      const shuffled = shuffle(hand);
+      return shuffled.slice(0, k);
+    }
+    if (level === 'normal') {
+      return pickWeakestCards(hand, k, isRev, mode !== 'tenDiscard');
+    }
+
+    // Strong / Ultimate: evaluate all k-subsets (for k <= 2, max C(14,2) = 91)
+    const countInfo = (level === 'ultimate') ? getCardCountingInfo(hand, st) : null;
+    const combos = getCombinations(hand, k);
+    let bestSub = null;
+    let bestScore = -1e9;
+
+    for (const sub of combos) {
+      const subIds = new Set(sub.map(c => c.id));
+      const rem = hand.filter(c => !subIds.has(c.id));
+
+      // If removing `sub` empties the hand cleanly, immediate win!
+      if (rem.length === 0) return sub;
+
+      const part = evaluateHandPartition(rem, st, countInfo, isRev);
+      let score = -part.weakPlays * 45 - part.minTurns * 20 + part.controlCount * 14;
+
+      // Avoid leaving a single foul-finish card as the final card!
+      if (rem.length === 1 && st.rules.foulFinish) {
+        const lastM = analyzeCards(rem, st.rules, isRev, null)[0];
+        if (isFoulFinish(lastM, 1, st.rules, isRev)) score -= 85;
+      }
+
+      // Evaluate cards being removed
+      for (const c of sub) {
+        const s = cardStrength(c.rank, c.isJoker, isRev);
+        if (mode === 'sevenPass') {
+          // NEVER give strong/special cards to opponent if avoidable!
+          if (c.isJoker) score -= 500;
+          if (!c.isJoker && ((isRev && c.rank === 3) || (!isRev && c.rank === 15))) score -= 350;
+          if (st.rules.eightCut && !c.isJoker && c.rank === 8) score -= 280;
+          if (st.rules.spade3 && c.id === 'S3') score -= 240;
+          if (st.rules.fiveSkip && !c.isJoker && c.rank === 5) score -= 140;
+          if (st.rules.sevenPass && !c.isJoker && c.rank === 7) score -= 120;
+          if (st.rules.tenDiscard && !c.isJoker && c.rank === 10) score -= 120;
+          // Prefer passing weak cards
+          score -= s * 6;
+          // Ultimate danger-card check: avoid passing cards adjacent to unseen ranks that could help target finish
+          if (level === 'ultimate' && targetPlayer !== null && !c.isJoker) {
+            const targetLen = st.hands[targetPlayer] ? st.hands[targetPlayer].length : 5;
+            if (targetLen <= 3 && s >= 12) score -= 90;
+            if (st.rules.stairs && countInfo) {
+              const sSet = countInfo.unseenBySuitRank[c.suit];
+              if (sSet && (sSet.has(c.rank - 1) || sSet.has(c.rank + 1))) score -= 14;
+            }
+          }
+        } else if (mode === 'tenDiscard') {
+          // Discarding removes cards from play permanently
+          if (c.isJoker) score -= 220;
+          if (!c.isJoker && ((isRev && c.rank === 3) || (!isRev && c.rank === 15))) score -= 150;
+          if (st.rules.eightCut && !c.isJoker && c.rank === 8) score -= 110;
+          score -= s * 4;
+        } else {
+          // Card exchange return (Daifugo / Fugo returning unwanted cards to Daihinmin / Hinmin)
+          if (c.isJoker) score -= 450;
+          if (!c.isJoker && c.rank === 15) score -= 320;
+          if (st.rules.eightCut && !c.isJoker && c.rank === 8) score -= 240;
+          if (st.rules.spade3 && c.id === 'S3') score -= 180;
+          score -= s * 5;
+        }
+      }
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestSub = sub;
+      }
+    }
+
+    // For 10-discard: if discarding hurts the hand partition (e.g., all remaining cards are trumps/pairs), discard 0!
+    if (mode === 'tenDiscard' && bestSub) {
+      const basePart = evaluateHandPartition(hand, st, countInfo, isRev);
+      const subIds = new Set(bestSub.map(c => c.id));
+      const rem = hand.filter(c => !subIds.has(c.id));
+      const newPart = evaluateHandPartition(rem, st, countInfo, isRev);
+      const hasTrump = bestSub.some(c => c.isJoker || (!c.isJoker && (((isRev && c.rank === 3) || (!isRev && c.rank === 15)) || (st.rules.eightCut && c.rank === 8))));
+      if (hasTrump && newPart.weakPlays >= basePart.weakPlays) {
+        return [];
+      }
+    }
+
+    return bestSub || pickWeakestCards(hand, k, isRev, mode !== 'tenDiscard');
+  }
+
+  function chooseCPUMove(hand, st, actPlayers) {
+    _partCache.clear();
+    const moves = generateAllLegalMoves(hand, st);
+    if (moves.length === 0) return null;
+
+    const level = st.cpuLevel || 'strong';
+    const isRev = st.revolution !== st.elevenBack;
+    const rules = st.rules;
+
+    let minOpp = 14;
+    let urgentThreatOpp = null;
+    for (const p of actPlayers) {
+      if (p === st.turn) continue;
+      const oppLen = st.hands[p].length;
+      if (oppLen < minOpp) minOpp = oppLen;
+      if (oppLen <= 3) {
+        // Prioritize blocking Human (0) or previous Daifugo (Miyako-ochi target)
+        if (urgentThreatOpp === null || p === 0 || (st.prevRanks && p === st.prevRanks[0])) {
+          urgentThreatOpp = p;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // LEVEL 1: WEAK (Beginner - random-leaning, breaks combos, ignores trumps)
+    // -------------------------------------------------------------------------
+    if (level === 'weak') {
+      const nonFoul = moves.filter(m => !isFoulFinish(m, hand.length, rules, isRev));
+      const pool = nonFoul.length > 0 ? nonFoul : moves;
+      let best = null;
+      let bestSc = -1e9;
+      for (const m of pool) {
+        let sc = -m.strength * 3.2 + (Math.random() - 0.5) * 44;
+        if (m.type === 'single') sc += 14; // Beginners often break pairs/stairs into singles
+        if (m.count >= 3) sc -= 8;
+        if (m.count === hand.length && !isFoulFinish(m, hand.length, rules, isRev)) sc += 500;
+        if (sc > bestSc) { bestSc = sc; best = m; }
+      }
+      if (st.tableTop !== null && best && best.hasJoker && Math.random() < 0.12) return null;
+      return best;
+    }
+
+    // -------------------------------------------------------------------------
+    // LEVEL 2: NORMAL (Standard balanced play)
+    // -------------------------------------------------------------------------
+    if (level === 'normal') {
+      let bestMove = null;
+      let bestScore = -1e9;
+      for (const m of moves) {
+        const foul = isFoulFinish(m, hand.length, rules, isRev);
+        let score = 0;
+        if (foul) {
+          score = -10000 - m.strength;
+        } else if (m.count === hand.length) {
+          score = 100000 + m.count;
+        } else {
+          const remAfter = hand.length - m.count;
+          let extraShed = 0;
+          if (rules.sevenPass && m.sevenCount > 0) extraShed += m.sevenCount;
+          if (rules.tenDiscard && m.tenCount > 0) extraShed += m.tenCount;
+          if (extraShed >= remAfter) {
+            score = 95000 + m.count;
+          } else {
+            score += m.count * 18;
+            score -= m.strength * 5;
+            if (m.hasJoker) score -= (hand.length > 4 ? 26 : 6);
+            if (m.isSpade3Return) score += 65;
+            if (rules.eightCut && m.contains8) score += (hand.length <= 5 || minOpp <= 3) ? 14 : -9;
+            if (rules.fiveSkip && m.fiveCount > 0) score += m.fiveCount * 10;
+            if (rules.sevenPass && m.sevenCount > 0) score += m.sevenCount * 14;
+            if (rules.tenDiscard && m.tenCount > 0) score += m.tenCount * 15;
+            if (m.triggersRevolution) {
+              const lowCnt = hand.filter(c => !c.isJoker && c.rank <= 7).length;
+              const highCnt = hand.filter(c => !c.isJoker && c.rank >= 11).length;
+              score += ((!st.revolution && lowCnt > highCnt) || (st.revolution && highCnt > lowCnt)) ? 36 : -12;
+            }
+          }
+        }
+        if (score > bestScore) { bestScore = score; bestMove = m; }
+      }
+      if (st.tableTop !== null) {
+        if (isFoulFinish(bestMove, hand.length, rules, isRev)) return null;
+        if (bestMove.hasJoker && hand.length >= 6 && minOpp >= 5 && Math.random() < 0.35) return null;
+      }
+      return bestMove;
+    }
+
+    // -------------------------------------------------------------------------
+    // LEVEL 3 & 4: STRONG (Tactical) & ULTIMATE (Full Counting + Endgame Solver)
+    // -------------------------------------------------------------------------
+    const isUltimate = (level === 'ultimate');
+    const countInfo = isUltimate ? getCardCountingInfo(hand, st) : null;
+
+    // Ultimate Step A: Exact Endgame Win Sequence Search (hand <= 7)
+    if (isUltimate && hand.length <= 6) {
+      const winMove = solveEndgameWinMove(hand, st, countInfo);
+      if (winMove) return winMove;
+    }
+
+    const basePart = evaluateHandPartition(hand, st, countInfo, isRev);
+    let bestMove = null;
+    let bestScore = -1e9;
+
+    for (const m of moves) {
+      const foul = isFoulFinish(m, hand.length, rules, isRev);
+      if (foul) {
+        const sc = -50000 - m.strength;
+        if (sc > bestScore) { bestScore = sc; bestMove = m; }
+        continue;
+      }
+
+      // Immediate non-foul win!
+      if (m.count === hand.length) {
+        return m;
+      }
+
+      const mIds = new Set(m.cards.map(c => c.id));
+      const remHand = hand.filter(c => !mIds.has(c.id));
+      const nextRev = m.triggersRevolution ? !st.revolution : st.revolution;
+      const next11 = (rules.elevenBack && m.contains11) ? !st.elevenBack : st.elevenBack;
+      const isRevAfter = nextRev !== next11;
+
+      // Check if 7-pass or 10-discard sheds the entire remainder cleanly
+      let extraShed = 0;
+      if (rules.sevenPass && m.sevenCount > 0) extraShed += m.sevenCount;
+      if (rules.tenDiscard && m.tenCount > 0) extraShed += m.tenCount;
+      if (extraShed >= remHand.length) {
+        return m;
+      }
+
+      const afterPart = evaluateHandPartition(remHand, st, countInfo, isRevAfter);
+      const guaranteedClear = isUltimate
+        ? isGuaranteedClearMove(m, remHand, st, countInfo, isRevAfter)
+        : ((rules.eightCut && m.contains8) || m.isSpade3Return || m.strength >= 15);
+
+      let score = 0;
+
+      // 1. Hand Partition Turn-Reduction Score
+      const weakDelta = basePart.weakPlays - afterPart.weakPlays;
+      const turnDelta = basePart.minTurns - afterPart.minTurns;
+      score += weakDelta * 36 + turnDelta * 24;
+      score += m.count * 12;
+      score -= m.strength * 3.6;
+
+      // Penalty for breaking existing pairs/stairs (increasing turns required!)
+      if (turnDelta < 0) {
+        score -= 34;
+      }
+
+      // Avoid leaving a single foul-finish card as our final card
+      if (remHand.length === 1 && rules.foulFinish) {
+        const lastM = analyzeCards(remHand, rules, isRevAfter, null)[0];
+        if (isFoulFinish(lastM, 1, rules, isRevAfter)) {
+          score -= 75;
+        }
+      }
+
+      // 2. Trump Conservation vs Mid/Endgame Deployment
+      const isStrongTrump = m.hasJoker || m.hasRank15 || (isRev && m.hasRank3);
+      if (isStrongTrump) {
+        if (basePart.minTurns <= 2 || guaranteedClear && afterPart.weakPlays <= 1) {
+          score += 34; // Closing out!
+        } else if (urgentThreatOpp !== null && minOpp <= 2) {
+          score += 28; // Emergency stop!
+        } else if (hand.length > 5 && minOpp >= 4) {
+          score -= (isUltimate ? 44 : 34); // Hold trumps for control!
+        }
+      }
+
+      // 3. Guaranteed Control / Special Rule Synergies
+      if (m.isSpade3Return) {
+        score += 78;
+      }
+      if (rules.eightCut && m.contains8) {
+        if (afterPart.weakPlays <= 1 || basePart.minTurns <= 3 || urgentThreatOpp !== null) {
+          score += 32;
+        } else {
+          score -= 10; // Save 8-cut when hand is still messy
+        }
+      }
+      if (rules.fiveSkip && m.fiveCount > 0) {
+        score += m.fiveCount * 16;
+        const skippedP = nextActive(st.turn);
+        if (skippedP !== null && st.hands[skippedP].length <= 2) {
+          score += 34; // Skip an opponent about to win!
+        }
+      }
+      if (rules.sevenPass && m.sevenCount > 0) {
+        score += m.sevenCount * 18;
+      }
+      if (rules.tenDiscard && m.tenCount > 0) {
+        score += m.tenCount * 20;
+      }
+
+      // 4. Revolution Evaluation via Full Hand Partition Comparison
+      if (m.triggersRevolution) {
+        const revPart = evaluateHandPartition(remHand, st, countInfo, !isRev);
+        const stayPart = evaluateHandPartition(remHand, st, countInfo, isRev);
+        const improvement = stayPart.weakPlays - revPart.weakPlays;
+        if (improvement > 0) {
+          score += 30 + improvement * 22;
+        } else {
+          score -= 38;
+        }
+      }
+
+      // 5. Ultimate AI: Counter-Play & Lockdown Against Threatened Opponents (<= 3 cards)
+      if (isUltimate && urgentThreatOpp !== null) {
+        const threatLen = st.hands[urgentThreatOpp].length;
+        if (guaranteedClear) {
+          score += (4 - threatLen) * 26;
+          // Bonus if leading a multi-card group/stairs after clearing locks out a 1-card opponent!
+          if (threatLen === 1 && (afterPart.minTurns > afterPart.weakPlays)) {
+            score += 22;
+          }
+        }
+        // Leading multi-card play when threat has 1 card completely locks them out
+        if (st.tableTop === null && threatLen === 1 && m.count >= 2) {
+          score += 42;
+        }
+        // 11-Back disruption when opponent is about to go out
+        if (rules.elevenBack && m.contains11 && threatLen <= 2) {
+          score += 24;
+        }
+        // Shibari induction: if matching current table suit locks the table and we hold a strong follow-up in that suit
+        if (rules.shibari && st.tableTop && !st.suitLock && !m.isSpade3Return && !st.tableTop.isAllJokers && !m.isAllJokers && !m.hasJoker) {
+          const sameSuitNow = (m.type === 'stairs')
+            ? (st.tableTop.suits[0] === m.suits[0])
+            : (st.tableTop.suits.slice().sort().join(',') === m.suits.slice().sort().join(','));
+          if (sameSuitNow) {
+            const followSuit = m.suits[0];
+            const hasStrongFollow = remHand.some(c => c.isJoker || (c.suit === followSuit && cardStrength(c.rank, false, isRevAfter) >= 12));
+            score += hasStrongFollow ? 28 : 12;
+          }
+        }
+      }
+
+      if (score > bestScore) {
+        bestScore = score;
+        bestMove = m;
+      }
+    }
+
+    // Follow-up Table Pass Logic (Strategic Passing)
+    if (st.tableTop !== null) {
+      if (!bestMove || isFoulFinish(bestMove, hand.length, rules, isRev)) return null;
+
+      if (isUltimate) {
+        const mIds = new Set(bestMove.cards.map(c => c.id));
+        const remHand = hand.filter(c => !mIds.has(c.id));
+        const afterPart = evaluateHandPartition(remHand, st, countInfo, isRev);
+        const gClear = isGuaranteedClearMove(bestMove, remHand, st, countInfo, isRev);
+
+        // If no opponent is in immediate danger (minOpp >= 4):
+        if (urgentThreatOpp === null) {
+          // Strategic pass if the best move breaks a combo AND doesn't win guaranteed control
+          if (afterPart.minTurns > basePart.minTurns && !gClear) {
+            return null;
+          }
+          // Strategic pass if forced to burn Joker / top trump early with >= 6 cards left
+          if ((bestMove.hasJoker || bestMove.hasRank15) && hand.length >= 6 && afterPart.weakPlays >= 2) {
+            return null;
+          }
+        }
+      } else {
+        // Strong level strategic pass
+        if (bestMove.hasJoker && hand.length >= 6 && minOpp >= 5 && Math.random() < 0.45) {
+          return null;
+        }
+      }
+    }
+
+    return bestMove;
+  }
+
+  /* =========================================================================
+     5. GAME STATE & CONTROLLER
+     ========================================================================= */
+  const state = {
+    rules: {},
+    cpuLevel: 'strong',
+    round: 1,
+    scores: [0, 0, 0, 0],
+    prevRanks: null,
+    playerRanks: [null, null, null, null],
+    hands: [[], [], [], []],
+    tablePile: [],
+    discardPile: [],
+    tableTop: null,
+    lastPlayedBy: null,
+    revolution: false,
+    elevenBack: false,
+    suitLock: null,
+    gekiLock: false,
+    turn: 0,
+    turnSeq: 0,
+    finishOrder: [],
+    loserOrder: [],
+    foulReasons: {},
+    passedSet: new Set(),
+    selectedIds: new Set(),
+    sortMode: 'strength',
+    phase: 'idle',           // 'idle' | 'exchange_select' | 'playing' | 'seven_pass_select' | 'ten_discard_select' | 'result'
+    exchangeData: null,
+    postPlay: null,          // State machine for 7-pass / 10-discard / 5-skip / 8-cut resolution
+    busy: false,
+    cpuTimer: null,
+    postTimer: null,
+    cutinTimer: null,
+    bubbleTimers: [null, null, null, null],
+    gameStartedOnce: false
+  };
+
+  for (const r of RULE_META) state.rules[r.key] = r.def;
+
+  function activePlayers() {
+    const done = new Set([...state.finishOrder, ...state.loserOrder]);
+    return [0, 1, 2, 3].filter(p => !done.has(p));
+  }
+
+  function nextActiveStep(fromP, steps) {
+    const act = activePlayers();
+    if (act.length === 0) return null;
+    const ordered = [];
+    for (let off = 1; off <= 4; off++) {
+      const cand = (fromP + off) % 4;
+      if (act.includes(cand)) ordered.push(cand);
+    }
+    if (ordered.length === 0) return null;
+    return ordered[(steps - 1) % ordered.length];
+  }
+
+  function nextActive(fromP) {
+    return nextActiveStep(fromP, 1);
+  }
+
+  function sortHand(hand, isReversed, mode) {
+    const suitOrder = { S: 0, H: 1, D: 2, C: 3, JK: 4 };
+    hand.sort((a, b) => {
+      if (mode === 'suit') {
+        if (a.isJoker && b.isJoker) return a.id.localeCompare(b.id);
+        if (a.isJoker) return 1;
+        if (b.isJoker) return -1;
+        if (suitOrder[a.suit] !== suitOrder[b.suit]) return suitOrder[a.suit] - suitOrder[b.suit];
+        return a.rank - b.rank;
+      }
+      const sa = cardStrength(a.rank, a.isJoker, isReversed);
+      const sb = cardStrength(b.rank, b.isJoker, isReversed);
+      if (sa !== sb) return sa - sb;
+      return suitOrder[a.suit] - suitOrder[b.suit];
+    });
+  }
+
+  function formatCardsText(cards) {
+    return cards.map(c => c.isJoker ? 'JK' : (SUIT_SYMBOLS[c.suit] + CardSVG.rankLabel(c.rank))).join(' ');
+  }
+
+  function formatMoveLabel(move) {
+    if (move.isSpade3Return) return '♠3 (スペ3返し)';
+    return formatCardsText(move.cards);
+  }
+
+  /* =========================================================================
+     6. UI RENDERING & PORTRAIT LAYOUT ENGINE
+     ========================================================================= */
+  const el = {
+    app: document.getElementById('app'),
+    roundLabel: document.getElementById('round-label'),
+    statusPills: document.getElementById('status-pills'),
+    tableHint: document.getElementById('table-hint'),
+    tablePile: document.getElementById('table-pile'),
+    handStage: document.getElementById('hand-stage'),
+    handArea: document.getElementById('player-hand-area'),
+    btnPlay: document.getElementById('btn-play'),
+    btnPlayMain: document.getElementById('btn-play-main'),
+    btnPlaySub: document.getElementById('btn-play-sub'),
+    btnPass: document.getElementById('btn-pass'),
+    btnPassMain: document.getElementById('btn-pass-main'),
+    btnPassSub: document.getElementById('btn-pass-sub'),
+    foulWarn: document.getElementById('foul-warn-tag'),
+    btnHint: document.getElementById('btn-hint'),
+    btnSort: document.getElementById('btn-sort'),
+    btnClearSel: document.getElementById('btn-clear-sel'),
+    modeBanner: document.getElementById('mode-banner'),
+    modeBannerTitle: document.getElementById('mode-banner-title'),
+    modeBannerSub: document.getElementById('mode-banner-sub'),
+    cutinBar: document.getElementById('cutin-bar'),
+    cutinMain: document.getElementById('cutin-main'),
+    cutinSub: document.getElementById('cutin-sub'),
+    modalRules: document.getElementById('modal-rules'),
+    rulesGrid: document.getElementById('rules-grid'),
+    modalResult: document.getElementById('modal-result'),
+    resultTitle: document.getElementById('result-title'),
+    resultList: document.getElementById('result-list'),
+    modalExchange: document.getElementById('modal-exchange'),
+    exModalTitle: document.getElementById('ex-modal-title'),
+    exGivenLabel: document.getElementById('ex-given-label'),
+    exRecvLabel: document.getElementById('ex-recv-label'),
+    exGivenCards: document.getElementById('ex-given-cards'),
+    exRecvCards: document.getElementById('ex-recv-cards')
+  };
+
+  function showModeBanner(title, sub, extraClass) {
+    el.modeBannerTitle.textContent = title;
+    el.modeBannerSub.textContent = sub;
+    el.modeBanner.className = 'mode-banner show' + (extraClass ? (' ' + extraClass) : '');
+  }
+
+  function hideModeBanner() {
+    el.modeBanner.className = 'mode-banner';
+  }
+
+  function showBubble(playerIdx, text, kind) {
+    const b = document.getElementById('bubble-' + playerIdx);
+    if (!b) return;
+    if (state.bubbleTimers[playerIdx]) clearTimeout(state.bubbleTimers[playerIdx]);
+    b.textContent = text;
+    b.className = 'action-bubble show' + (kind ? (' ' + kind) : '');
+    state.bubbleTimers[playerIdx] = setTimeout(() => {
+      b.classList.remove('show');
+    }, 1150);
+  }
+
+  function showCutIn(mainText, subText, styleClass) {
+    if (state.cutinTimer) clearTimeout(state.cutinTimer);
+    el.cutinMain.textContent = mainText;
+    el.cutinSub.textContent = subText;
+    el.cutinBar.className = 'cutin-bar ' + (styleClass || 'cutin-gold');
+    void el.cutinBar.offsetWidth;
+    el.cutinBar.classList.add('show');
+    state.cutinTimer = setTimeout(() => {
+      el.cutinBar.classList.remove('show');
+    }, 820);
+  }
+
+  function renderOpponentFan(playerIdx) {
+    const fanIds = [null, 'fan-left', 'fan-top', 'fan-right'];
+    const container = document.getElementById(fanIds[playerIdx]);
+    if (!container) return;
+    const count = state.hands[playerIdx].length;
+    container.innerHTML = '';
+    if (count === 0) return;
+
+    const showCount = Math.min(count, 14);
+    const backSvg = CardSVG.getBackSVG();
+    const boxW = Math.max(88, container.clientWidth || 110);
+    const cardW = Math.min(28, Math.max(22, window.innerWidth * 0.062));
+    const maxSpread = Math.max(24, boxW - cardW - 14);
+    const spread = Math.min(maxSpread, showCount * 6.5);
+
+    for (let i = 0; i < showCount; i++) {
+      const div = document.createElement('div');
+      div.className = 'opp-card';
+      div.innerHTML = backSvg;
+      const t = showCount > 1 ? (i / (showCount - 1) - 0.5) : 0;
+      const x = (boxW - cardW) / 2 + t * spread;
+      const y = Math.abs(t) * 6;
+      const rot = t * 20;
+      div.style.left = x.toFixed(1) + 'px';
+      div.style.top = y.toFixed(1) + 'px';
+      div.style.transform = `rotate(${rot.toFixed(1)}deg)`;
+      container.appendChild(div);
+    }
+  }
+
+  function renderHUDs() {
+    el.roundLabel.textContent = `第${state.round}戦`;
+    const hudMap = ['hud-self', 'hud-left', 'hud-top', 'hud-right'];
+    const act = new Set(activePlayers());
+
+    for (let p = 0; p < 4; p++) {
+      const hud = document.getElementById(hudMap[p]);
+      const countEl = document.getElementById('count-' + p);
+      const rankTextEl = document.getElementById('rank-text-' + p);
+      const badgeEl = document.getElementById('badge-' + p);
+
+      countEl.textContent = state.hands[p].length;
+
+      const rIdx = state.playerRanks[p];
+      if (rIdx !== null && rIdx !== undefined) {
+        rankTextEl.textContent = RANK_TITLES[rIdx];
+        badgeEl.textContent = RANK_SHORT[rIdx];
+        badgeEl.className = 'rank-mini-badge rank-' + rIdx;
+      } else {
+        rankTextEl.textContent = '平民';
+        badgeEl.textContent = '平';
+        badgeEl.className = 'rank-mini-badge rank-none';
+      }
+
+      hud.classList.remove('active-turn', 'is-finished', 'is-foul');
+      const isTurn = (state.phase === 'playing' || state.phase === 'seven_pass_select' || state.phase === 'ten_discard_select') && state.turn === p && act.has(p);
+      if (isTurn) {
+        hud.classList.add('active-turn');
+      } else if (state.finishOrder.includes(p)) {
+        hud.classList.add('is-finished');
+        rankTextEl.textContent = `${state.finishOrder.indexOf(p) + 1}位上がり`;
+      } else if (state.loserOrder.includes(p)) {
+        hud.classList.add('is-foul');
+        rankTextEl.textContent = state.foulReasons[p] || '転落';
+      }
+
+      if (p > 0) renderOpponentFan(p);
+    }
+  }
+
+  function renderStatus() {
+    el.app.classList.toggle('revolution-active', state.revolution);
+    el.app.classList.toggle('eleven-active', state.elevenBack);
+
+    const pills = [];
+    if (state.revolution) pills.push('<div class="status-pill pill-rev">革命中</div>');
+    if (state.elevenBack) pills.push('<div class="status-pill pill-11">11バック中</div>');
+    if (state.gekiLock && state.suitLock) {
+      const syms = state.suitLock.map(s => SUIT_SYMBOLS[s]).join('');
+      pills.push(`<div class="status-pill pill-geki">激縛り ${syms}</div>`);
+    } else if (state.suitLock) {
+      const syms = state.suitLock.map(s => SUIT_SYMBOLS[s]).join('');
+      pills.push(`<div class="status-pill pill-shibari">縛り ${syms}</div>`);
+    }
+    el.statusPills.innerHTML = pills.join('');
+  }
+
+  function renderTablePile() {
+    el.tablePile.innerHTML = '';
+    const recent = state.tablePile.slice(-10);
+    for (const item of recent) {
+      const wrap = document.createElement('div');
+      wrap.className = 'played-card-wrap' + (item.isCurrent ? '' : ' old-pile');
+      wrap.innerHTML = CardSVG.getCardSVG(item.card);
+      wrap.style.transform = `translate(calc(-50% + ${item.x}px), calc(-50% + ${item.y}px)) rotate(${item.rot}deg)`;
+      el.tablePile.appendChild(wrap);
+    }
+  }
+
+  function isSpecialSelectionPhase() {
+    return state.phase === 'exchange_select' || state.phase === 'seven_pass_select' || state.phase === 'ten_discard_select';
+  }
+
+  function getPlayableCardIdsForHuman() {
+    if (isSpecialSelectionPhase()) {
+      return new Set(state.hands[0].map(c => c.id));
+    }
+    if (state.phase !== 'playing' || state.turn !== 0 || state.busy) return new Set();
+    const legal = generateAllLegalMoves(state.hands[0], state);
+    const ids = new Set();
+    for (const m of legal) {
+      for (const c of m.cards) ids.add(c.id);
+    }
+    return ids;
+  }
+
+  function renderPlayerHand() {
+    const hand = state.hands[0];
+    const isRev = state.revolution !== state.elevenBack;
+    sortHand(hand, isRev, state.sortMode);
+
+    el.handStage.innerHTML = '';
+    const n = hand.length;
+    if (n === 0) {
+      updateActionButtons();
+      return;
+    }
+
+    const stageW = Math.max(300, el.handArea.clientWidth || (Math.min(window.innerWidth, 520) - 20));
+    const stageH = Math.max(168, el.handArea.clientHeight || 192);
+    const compactH = window.innerHeight <= 760;
+    const baseCardW = compactH
+      ? Math.min(68, Math.max(54, window.innerWidth * 0.155))
+      : Math.min(76, Math.max(58, window.innerWidth * 0.164));
+    const baseCardH = baseCardW * 1.4;
+
+    const isHumanInteractive = isSpecialSelectionPhase() || (state.phase === 'playing' && state.turn === 0 && !state.busy);
+    const playableIds = getPlayableCardIdsForHuman();
+
+    // Split into 2 spacious rows when 8+ cards; large single-row fan when <=7 cards
+    const useTwoRows = n >= 8;
+    const rows = useTwoRows
+      ? [hand.slice(0, Math.ceil(n / 2)), hand.slice(Math.ceil(n / 2))]
+      : [hand];
+
+    rows.forEach((rowCards, rowIdx) => {
+      const m = rowCards.length;
+      const cardW = useTwoRows ? baseCardW : Math.min(82, baseCardW * 1.08);
+      const cardH = cardW * 1.4;
+      const maxStep = cardW * 0.78;
+      const step = m > 1 ? Math.min(maxStep, Math.max(30, (stageW - cardW - 6) / (m - 1))) : 0;
+      const totalW = cardW + (m - 1) * step;
+      const startX = Math.max(2, (stageW - totalW) / 2);
+
+      // Vertical placement: top row leaves headroom for -16px lift, bottom row sits cleanly below showing full top indices
+      let rowTop = 0;
+      if (useTwoRows) {
+        rowTop = (rowIdx === 0) ? 18 : Math.min(stageH - cardH - 4, 18 + Math.round(cardH * 0.68));
+      } else {
+        rowTop = Math.max(24, Math.round((stageH - cardH) * 0.56));
+      }
+
+      for (let i = 0; i < m; i++) {
+        const c = rowCards[i];
+        const div = document.createElement('div');
+        div.className = 'hand-card';
+        div.dataset.id = c.id;
+        div.innerHTML = CardSVG.getCardSVG(c);
+
+        const t = m > 1 ? (i / (m - 1) - 0.5) : 0;
+        const angle = t * (useTwoRows ? Math.min(9, m * 1.1) : Math.min(15, m * 2.0));
+        const archY = Math.pow(t * 2, 2) * (useTwoRows ? 4 : 8);
+        const isSelected = state.selectedIds.has(c.id);
+        const liftY = isSelected ? -17 : 0;
+
+        div.style.width = cardW.toFixed(1) + 'px';
+        div.style.height = cardH.toFixed(1) + 'px';
+        div.style.left = (startX + i * step).toFixed(1) + 'px';
+        div.style.top = rowTop.toFixed(1) + 'px';
+        const baseZ = rowIdx * 20 + i + 10;
+        div.style.zIndex = String(isSelected ? (baseZ + 12) : baseZ);
+        div.style.transform = `translateY(${(archY + liftY).toFixed(1)}px) rotate(${angle.toFixed(1)}deg)`;
+
+        if (isSelected) {
+          div.classList.add('selected');
+        } else if (isHumanInteractive) {
+          if (playableIds.has(c.id)) {
+            div.classList.add('playable-hint');
+          } else {
+            div.classList.add('dimmed');
+          }
+        }
+
+        div.addEventListener('click', () => onCardTap(c.id));
+        el.handStage.appendChild(div);
+      }
+    });
+
+    updateActionButtons();
+  }
+
+  function updateActionButtons() {
+    el.foulWarn.classList.remove('show');
+    el.btnPlay.classList.remove('ready', 'foul-ready', 'mode-action');
+
+    if (state.phase === 'exchange_select' && state.exchangeData) {
+      const need = state.exchangeData.humanNeed;
+      const selCount = state.selectedIds.size;
+      el.btnPlayMain.textContent = '渡す';
+      el.btnPlaySub.textContent = `${selCount}/${need}枚`;
+      el.btnPassMain.textContent = 'カード交換中';
+      el.btnPassSub.textContent = '';
+      el.btnPass.disabled = true;
+      el.btnHint.disabled = true;
+      el.btnClearSel.disabled = selCount === 0;
+      if (selCount === need) {
+        el.btnPlay.disabled = false;
+        el.btnPlay.classList.add('ready', 'mode-action');
+      } else {
+        el.btnPlay.disabled = true;
+      }
+      return;
+    }
+
+    if (state.phase === 'seven_pass_select' && state.postPlay) {
+      const need = state.postPlay.needSeven;
+      const selCount = state.selectedIds.size;
+      el.btnPlayMain.textContent = '渡す確定';
+      el.btnPlaySub.textContent = `${selCount}/${need}枚`;
+      el.btnPassMain.textContent = '7渡し中';
+      el.btnPassSub.textContent = '';
+      el.btnPass.disabled = true;
+      el.btnHint.disabled = true;
+      el.btnClearSel.disabled = selCount === 0;
+      if (selCount === need) {
+        el.btnPlay.disabled = false;
+        el.btnPlay.classList.add('ready', 'mode-action');
+      } else {
+        el.btnPlay.disabled = true;
+      }
+      return;
+    }
+
+    if (state.phase === 'ten_discard_select' && state.postPlay) {
+      const maxNeed = state.postPlay.needTen;
+      const selCount = state.selectedIds.size;
+      el.btnPlayMain.textContent = '捨てる確定';
+      el.btnPlaySub.textContent = `${selCount}/${maxNeed}枚`;
+      el.btnPassMain.textContent = '捨てない';
+      el.btnPassSub.textContent = 'SKIP';
+      el.btnPass.disabled = false;
+      el.btnHint.disabled = true;
+      el.btnClearSel.disabled = selCount === 0;
+      if (selCount >= 1 && selCount <= maxNeed) {
+        el.btnPlay.disabled = false;
+        el.btnPlay.classList.add('ready', 'mode-action');
+      } else {
+        el.btnPlay.disabled = true;
+      }
+      return;
+    }
+
+    el.btnPlayMain.textContent = '出す';
+    el.btnPlaySub.textContent = 'PLAY';
+    el.btnPassMain.textContent = 'パス';
+    el.btnPassSub.textContent = 'PASS';
+
+    const myTurn = (state.phase === 'playing' && state.turn === 0 && !state.busy && activePlayers().includes(0));
+    el.btnHint.disabled = !myTurn;
+    el.btnClearSel.disabled = state.selectedIds.size === 0;
+    el.btnPass.disabled = !(myTurn && state.tableTop !== null);
+
+    if (!myTurn || state.selectedIds.size === 0) {
+      el.btnPlay.disabled = true;
+      return;
+    }
+
+    const selCards = state.hands[0].filter(c => state.selectedIds.has(c.id));
+    const bestMove = getBestMoveForSelection(selCards, state, state.hands[0].length);
+    if (bestMove) {
+      el.btnPlay.disabled = false;
+      el.btnPlay.classList.add('ready');
+      const isRev = state.revolution !== state.elevenBack;
+      if (isFoulFinish(bestMove, state.hands[0].length, state.rules, isRev)) {
+        el.btnPlay.classList.add('foul-ready');
+        el.foulWarn.classList.add('show');
+      }
+    } else {
+      el.btnPlay.disabled = true;
+    }
+  }
+
+  function onCardTap(cardId) {
+    AudioEngine.unlock();
+    if (state.phase === 'exchange_select' && state.exchangeData) {
+      toggleSelectionWithLimit(cardId, state.exchangeData.humanNeed);
+      return;
+    }
+    if (state.phase === 'seven_pass_select' && state.postPlay) {
+      toggleSelectionWithLimit(cardId, state.postPlay.needSeven);
+      return;
+    }
+    if (state.phase === 'ten_discard_select' && state.postPlay) {
+      toggleSelectionWithLimit(cardId, state.postPlay.needTen);
+      return;
+    }
+
+    if (state.phase !== 'playing' || state.turn !== 0 || state.busy) return;
+    if (state.selectedIds.has(cardId)) {
+      state.selectedIds.delete(cardId);
+      AudioEngine.playSE('deselect');
+    } else {
+      state.selectedIds.add(cardId);
+      AudioEngine.playSE('select');
+    }
+    renderPlayerHand();
+  }
+
+  function toggleSelectionWithLimit(cardId, limit) {
+    if (state.selectedIds.has(cardId)) {
+      state.selectedIds.delete(cardId);
+      AudioEngine.playSE('deselect');
+    } else {
+      if (state.selectedIds.size >= limit) {
+        const first = state.selectedIds.values().next().value;
+        state.selectedIds.delete(first);
+      }
+      state.selectedIds.add(cardId);
+      AudioEngine.playSE('select');
+    }
+    renderPlayerHand();
+  }
+
+  /* =========================================================================
+     7. SET LIFECYCLE, CARD EXCHANGE & FAST TURN ENGINE (200-290ms CPU)
+     ========================================================================= */
+  function clearTimers() {
+    if (state.cpuTimer) { clearTimeout(state.cpuTimer); state.cpuTimer = null; }
+    if (state.postTimer) { clearTimeout(state.postTimer); state.postTimer = null; }
+  }
+
+  function startNewSeries() {
+    clearTimers();
+    state.turnSeq++;
+    state.round = 1;
+    state.scores = [0, 0, 0, 0];
+    state.prevRanks = null;
+    state.playerRanks = [null, null, null, null];
+    state.gameStartedOnce = true;
+    el.modalRules.classList.remove('open');
+    el.modalResult.classList.remove('open');
+    el.modalExchange.classList.remove('open');
+    el.cutinBar.classList.remove('show');
+    hideModeBanner();
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById('bubble-' + i);
+      if (b) b.classList.remove('show');
+    }
+    startSet();
+  }
+
+  function startSet() {
+    clearTimers();
+    state.turnSeq++;
+    const deck = shuffle(createDeck());
+    state.hands = [[], [], [], []];
+    const dealStart = state.prevRanks ? state.prevRanks[3] : Math.floor(Math.random() * 4);
+    for (let i = 0; i < deck.length; i++) {
+      state.hands[(dealStart + i) % 4].push(deck[i]);
+    }
+
+    state.tablePile = [];
+    state.discardPile = [];
+    state.tableTop = null;
+    state.lastPlayedBy = null;
+    state.revolution = false;
+    state.elevenBack = false;
+    state.suitLock = null;
+    state.gekiLock = false;
+    state.finishOrder = [];
+    state.loserOrder = [];
+    state.foulReasons = {};
+    state.passedSet = new Set();
+    state.selectedIds = new Set();
+    state.exchangeData = null;
+    state.postPlay = null;
+    state.busy = false;
+    hideModeBanner();
+
+    if (state.prevRanks) {
+      state.playerRanks = [null, null, null, null];
+      state.prevRanks.forEach((pIdx, rIdx) => { state.playerRanks[pIdx] = rIdx; });
+    } else {
+      state.playerRanks = [null, null, null, null];
+    }
+
+    renderStatus();
+    renderTablePile();
+    renderHUDs();
+
+    if (state.prevRanks) {
+      beginCardExchange();
+    } else {
+      const starter = [0, 1, 2, 3].find(p => state.hands[p].some(c => c.id === 'D3')) || 0;
+      beginPlayingPhase(starter, `${PLAYER_NAMES[starter]}が♦3持ち・先攻！`);
+    }
+  }
+
+  function pickStrongest(hand, count) {
+    const sorted = hand.slice().sort((a, b) => cardStrength(b.rank, b.isJoker, false) - cardStrength(a.rank, a.isJoker, false));
+    return sorted.slice(0, count);
+  }
+
+  function beginCardExchange() {
+    const [df, fg, hm, dh] = state.prevRanks;
+    const dhGive = pickStrongest(state.hands[dh], 2);
+    const hmGive = pickStrongest(state.hands[hm], 1);
+    const humanRank = state.playerRanks[0];
+
+    if (humanRank === 0 || humanRank === 1) {
+      const need = humanRank === 0 ? 2 : 1;
+      const incoming = humanRank === 0 ? dhGive : hmGive;
+      const partnerName = PLAYER_NAMES[humanRank === 0 ? dh : hm];
+      const incText = formatCardsText(incoming);
+
+      state.phase = 'exchange_select';
+      state.exchangeData = { df, fg, hm, dh, dhGive, hmGive, humanNeed: need, incoming };
+      showModeBanner(
+        `【カード交換】${partnerName}から [ ${incText} ] を献上`,
+        `手札から不要なカードを ${need}枚 選んで「渡す」を押してください`
+      );
+      el.tableHint.textContent = `カード交換（${need}枚選択）`;
+      renderPlayerHand();
+    } else {
+      const dfRet = chooseOptimalRemovalSubset(state.hands[df], 2, state, false, 'exchange', dh);
+      const fgRet = chooseOptimalRemovalSubset(state.hands[fg], 1, state, false, 'exchange', hm);
+      executeExchangeSwap(df, fg, hm, dh, dhGive, dfRet, hmGive, fgRet);
+
+      const humanGiven = (humanRank === 3) ? dhGive : hmGive;
+      const humanRecv = (humanRank === 3) ? dfRet : fgRet;
+      const partnerName = PLAYER_NAMES[humanRank === 3 ? df : fg];
+      showExchangeSummaryModal(
+        `カード交換（${RANK_TITLES[humanRank]} ⇄ ${partnerName}）`,
+        '自動で献上した最強札',
+        '返されたカード',
+        humanGiven,
+        humanRecv
+      );
+    }
+  }
+
+  function completeHumanExchange() {
+    const ex = state.exchangeData;
+    if (!ex || state.phase !== 'exchange_select' || state.busy || state.selectedIds.size !== ex.humanNeed) return;
+    state.busy = true;
+    const humanSelected = state.hands[0].filter(c => state.selectedIds.has(c.id));
+    state.selectedIds.clear();
+    hideModeBanner();
+
+    let dfRet, fgRet;
+    if (ex.df === 0) {
+      dfRet = humanSelected;
+      fgRet = chooseOptimalRemovalSubset(state.hands[ex.fg], 1, state, false, 'exchange', ex.hm);
+    } else {
+      dfRet = chooseOptimalRemovalSubset(state.hands[ex.df], 2, state, false, 'exchange', ex.dh);
+      fgRet = humanSelected;
+    }
+
+    executeExchangeSwap(ex.df, ex.fg, ex.hm, ex.dh, ex.dhGive, dfRet, ex.hmGive, fgRet);
+    AudioEngine.playSE('play');
+
+    const partnerName = PLAYER_NAMES[ex.df === 0 ? ex.dh : ex.hm];
+    showExchangeSummaryModal(
+      `カード交換完了（あなた ⇄ ${partnerName}）`,
+      '渡したカード',
+      '献上されたカード',
+      humanSelected,
+      ex.incoming
+    );
+  }
+
+  function executeExchangeSwap(df, fg, hm, dh, dhGive, dfRet, hmGive, fgRet) {
+    const rm = (hand, list) => {
+      const ids = new Set(list.map(c => c.id));
+      return hand.filter(c => !ids.has(c.id));
+    };
+    state.hands[dh] = rm(state.hands[dh], dhGive).concat(dfRet);
+    state.hands[df] = rm(state.hands[df], dfRet).concat(dhGive);
+    state.hands[hm] = rm(state.hands[hm], hmGive).concat(fgRet);
+    state.hands[fg] = rm(state.hands[fg], fgRet).concat(hmGive);
+    state.exchangeData = null;
+    state.busy = false;
+    renderHUDs();
+    renderPlayerHand();
+  }
+
+  function showExchangeSummaryModal(title, givenLbl, recvLbl, givenCards, recvCards) {
+    el.exModalTitle.textContent = title;
+    el.exGivenLabel.textContent = givenLbl;
+    el.exRecvLabel.textContent = recvLbl;
+    el.exGivenCards.innerHTML = givenCards.map(c => `<div class="ex-mini-card">${CardSVG.getCardSVG(c)}</div>`).join('');
+    el.exRecvCards.innerHTML = recvCards.map(c => `<div class="ex-mini-card">${CardSVG.getCardSVG(c)}</div>`).join('');
+    el.modalExchange.classList.add('open');
+  }
+
+  function beginPlayingPhase(starter, introMsg) {
+    state.phase = 'playing';
+    state.postPlay = null;
+    state.busy = false;
+    startTurn(starter, introMsg || `${PLAYER_NAMES[starter]}のターン`);
+  }
+
+  function clearTable(nextLeader, reasonText, autoStartTurn = false) {
+    for (const item of state.tablePile) state.discardPile.push(item.card);
+    state.tablePile = [];
+    state.tableTop = null;
+    state.lastPlayedBy = null;
+    state.elevenBack = false;
+    state.suitLock = null;
+    state.gekiLock = false;
+    state.passedSet = new Set();
+    state.selectedIds.clear();
+    AudioEngine.playSE('clear');
+    renderStatus();
+    renderTablePile();
+    const msg = reasonText || `場が流れました・${PLAYER_NAMES[nextLeader]}から`;
+    if (autoStartTurn) {
+      startTurn(nextLeader, msg);
+    } else {
+      state.turn = nextLeader;
+      el.tableHint.textContent = msg;
+    }
+  }
+
+  function checkAndFinishSet() {
+    const act = activePlayers();
+    if (act.length <= 1) {
+      if (act.length === 1) state.finishOrder.push(act[0]);
+      state.phase = 'result';
+      state.postPlay = null;
+      state.busy = false;
+      state.turnSeq = (state.turnSeq || 0) + 1;
+      hideModeBanner();
+      clearTimers();
+
+      const finalRanks = state.finishOrder.concat(state.loserOrder.slice().reverse());
+      state.prevRanks = finalRanks;
+      finalRanks.forEach((pIdx, rIdx) => {
+        state.playerRanks[pIdx] = rIdx;
+        state.scores[pIdx] += RANK_POINTS[rIdx];
+      });
+
+      renderHUDs();
+      renderPlayerHand();
+      AudioEngine.playSE('win');
+      setTimeout(() => openResultModal(finalRanks), 420);
+      return true;
+    }
+    return false;
+  }
+
+  function registerNormalFinish(playerIdx) {
+    let miyakoTriggered = false;
+    if (!state.finishOrder.includes(playerIdx) && !state.loserOrder.includes(playerIdx)) {
+      state.finishOrder.push(playerIdx);
+    }
+    AudioEngine.playSE('win');
+    showBubble(playerIdx, `${state.finishOrder.indexOf(playerIdx) + 1}位上がり！`, 'win-b');
+
+    if (state.rules.miyakoOchi && state.prevRanks && state.finishOrder.length === 1) {
+      const prevDF = state.prevRanks[0];
+      if (playerIdx !== prevDF && activePlayers().includes(prevDF)) {
+        miyakoTriggered = true;
+        state.discardPile.push(...state.hands[prevDF]);
+        state.hands[prevDF] = [];
+        state.loserOrder.push(prevDF);
+        state.foulReasons[prevDF] = '都落ち';
+        AudioEngine.playSE('foul');
+        showCutIn('都落ち！', `${PLAYER_NAMES[prevDF]}が大貧民へ転落`, 'cutin-red');
+        showBubble(prevDF, '都落ち…', 'foul-b');
+      }
+    }
+    return miyakoTriggered;
+  }
+
+  /* =========================================================================
+     CENTRALIZED TURN STARTER (SINGLE SOURCE OF TRUTH FOR HUMAN & CPU TURNS)
+     ========================================================================= */
+  function startTurn(playerIdx, customHint, extraDelayMs = 0) {
+    clearTimers();
+    if (checkAndFinishSet()) return;
+
+    const act = activePlayers();
+    let p = playerIdx;
+    if (p === null || p === undefined || !act.includes(p)) {
+      p = act[0];
+    }
+
+    state.turnSeq = (state.turnSeq || 0) + 1;
+    const seq = state.turnSeq;
+    state.phase = 'playing';
+    state.postPlay = null;
+    state.busy = false;
+    state.turn = p;
+    hideModeBanner();
+
+    // Safeguard: if turn returned to lastPlayedBy with a non-empty table, clear table automatically!
+    if (state.tableTop !== null && state.lastPlayedBy === p) {
+      clearTable(p, customHint || `場が流れました・${PLAYER_NAMES[p]}のターン`, false);
+    } else if (customHint) {
+      el.tableHint.textContent = customHint;
+    } else {
+      el.tableHint.textContent = `${PLAYER_NAMES[p]}のターン`;
+    }
+
+    renderHUDs();
+    renderPlayerHand();
+
+    if (p === 0) {
+      if (!customHint) {
+        if (state.tableTop === null) {
+          el.tableHint.textContent = 'あなたの親番です・自由にカードを出してください';
+        } else {
+          const legal = generateAllLegalMoves(state.hands[0], state);
+          if (legal.length === 0) {
+            el.tableHint.textContent = '出せるカードがありません（パスしてください）';
+          }
+        }
+      }
+      updateActionButtons();
+      return;
+    }
+
+    // CPU turn: guaranteed timer launch (200-289ms + optional cut-in grace delay)
+    const thinkMs = 200 + Math.floor(Math.random() * 90) + Math.max(0, extraDelayMs);
+    state.cpuTimer = setTimeout(() => {
+      if (state.turnSeq !== seq || state.phase !== 'playing' || state.turn !== p || state.busy) return;
+      if (!activePlayers().includes(p)) {
+        startTurn(nextActive(p));
+        return;
+      }
+      let move = null;
+      try {
+        move = chooseCPUMove(state.hands[p], state, activePlayers());
+      } catch (err) {
+        // Failsafe fallback: pick first non-foul legal move or pass
+        const fallbackMoves = generateAllLegalMoves(state.hands[p], state);
+        move = fallbackMoves.length > 0 ? fallbackMoves[0] : null;
+      }
+      if (move) {
+        executePlay(p, move);
+      } else {
+        executePass(p);
+      }
+    }, thinkMs);
+  }
+
+  function scheduleTurnIfCPU() {
+    startTurn(state.turn);
+  }
+
+  function executePlay(playerIdx, move) {
+    if (state.busy || state.phase !== 'playing' || state.turn !== playerIdx) return;
+    clearTimers();
+    state.turnSeq = (state.turnSeq || 0) + 1;
+    const seq = state.turnSeq;
+    state.busy = true;
+
+    const isRevBefore = state.revolution !== state.elevenBack;
+    const foul = isFoulFinish(move, state.hands[playerIdx].length, state.rules, isRevBefore);
+
+    const moveIds = new Set(move.cards.map(c => c.id));
+    state.hands[playerIdx] = state.hands[playerIdx].filter(c => !moveIds.has(c.id));
+    state.selectedIds.clear();
+
+    for (const item of state.tablePile) item.isCurrent = false;
+    const baseRot = (Math.random() * 14 - 7);
+    const offsetX = (Math.random() * 12 - 6);
+    const offsetY = (Math.random() * 8 - 4);
+    const spread = Math.min(26, 116 / Math.max(1, move.cards.length));
+
+    move.cards.forEach((c, idx) => {
+      const mid = (move.cards.length - 1) / 2;
+      state.tablePile.push({
+        card: c,
+        x: offsetX + (idx - mid) * spread,
+        y: offsetY + Math.abs(idx - mid) * 2,
+        rot: baseRot + (idx - mid) * 4.2,
+        isCurrent: true
+      });
+    });
+
+    // Shibari / Geki-Shibari detection BEFORE overwriting tableTop
+    const prevTop = state.tableTop;
+    let triggeredShibari = false;
+    let triggeredGeki = false;
+    if (state.rules.shibari && prevTop && !move.isSpade3Return) {
+      if (!prevTop.isAllJokers && !move.isAllJokers) {
+        let sameSuits = false;
+        let lockVal = null;
+        if (prevTop.type === 'stairs' && move.type === 'stairs') {
+          if (prevTop.suits[0] === move.suits[0]) {
+            sameSuits = true;
+            lockVal = [move.suits[0]];
+          }
+        } else if (!prevTop.hasJoker && !move.hasJoker) {
+          const pS = prevTop.suits.slice().sort().join(',');
+          const cS = move.suits.slice().sort().join(',');
+          if (pS === cS) {
+            sameSuits = true;
+            lockVal = move.suits.slice().sort();
+          }
+        }
+        if (sameSuits) {
+          if (!state.suitLock) {
+            state.suitLock = lockVal;
+            triggeredShibari = true;
+          }
+          if (state.rules.gekiShibari && !state.gekiLock) {
+            const prevStr = effectiveMoveStrength(prevTop, isRevBefore);
+            if (move.strength === prevStr + 1) {
+              state.gekiLock = true;
+              triggeredGeki = true;
+            }
+          }
+        }
+      }
+    }
+
+    state.tableTop = move;
+    state.lastPlayedBy = playerIdx;
+    state.passedSet = new Set();
+
+    let triggeredRev = false;
+    let triggered11 = false;
+    let clearedBySpecial = false;
+    let specialReason = '';
+
+    if (move.triggersRevolution) {
+      state.revolution = !state.revolution;
+      triggeredRev = true;
+    }
+    if (state.rules.elevenBack && move.contains11) {
+      state.elevenBack = !state.elevenBack;
+      triggered11 = true;
+    }
+    if (move.isSpade3Return) {
+      clearedBySpecial = true;
+      specialReason = 'スペ3返し';
+    } else if (state.rules.eightCut && move.contains8) {
+      clearedBySpecial = true;
+      specialReason = '8切り';
+    }
+
+    const willSkip = Boolean(state.rules.fiveSkip && move.fiveCount > 0 && !clearedBySpecial);
+    const willSeven = Boolean(state.rules.sevenPass && move.sevenCount > 0 && state.hands[playerIdx].length > 0 && !foul);
+    const willTen = Boolean(state.rules.tenDiscard && move.tenCount > 0 && state.hands[playerIdx].length > 0 && !foul);
+
+    AudioEngine.playSE('play');
+    el.tableHint.textContent = `${PLAYER_NAMES[playerIdx]}：${formatMoveLabel(move)}`;
+    renderTablePile();
+    renderStatus();
+    renderHUDs();
+    renderPlayerHand();
+
+    // Snappy pacing: 190ms for normal play, 580-760ms for dramatic cut-ins
+    let extraDelay = 190;
+    if (foul) {
+      AudioEngine.playSE('foul');
+      showCutIn('反則上がり！', 'FOUL FINISH — 大貧民転落', 'cutin-red');
+      showBubble(playerIdx, '反則転落！', 'foul-b');
+      extraDelay = 760;
+    } else if (triggeredRev) {
+      AudioEngine.playSE('revolution');
+      showCutIn(state.revolution ? '革命！' : '革命返し！', 'REVOLUTION', 'cutin-red');
+      showBubble(playerIdx, state.revolution ? '革命！' : '革命返し！');
+      extraDelay = 760;
+    } else if (move.isSpade3Return) {
+      AudioEngine.playSE('spade3');
+      showCutIn('スペ3返し！', 'SPADE 3 RETURN', 'cutin-cyan');
+      showBubble(playerIdx, 'スペ3返し！', 'spec-b');
+      extraDelay = 700;
+    } else if (state.rules.eightCut && move.contains8) {
+      AudioEngine.playSE('eightCut');
+      showCutIn('8切り！', '8-CUT CLEAR', 'cutin-cyan');
+      showBubble(playerIdx, '8切り！', 'spec-b');
+      extraDelay = 640;
+    } else if (triggered11) {
+      AudioEngine.playSE('elevenBack');
+      showCutIn('11バック！', 'ELEVEN BACK', 'cutin-purple');
+      showBubble(playerIdx, '11バック！', 'spec-b');
+      extraDelay = 640;
+    } else if (triggeredGeki) {
+      AudioEngine.playSE('shibari');
+      showCutIn('激縛り！', 'SUIT & NUMBER LOCK', 'cutin-red');
+      showBubble(playerIdx, '激縛り！');
+      extraDelay = 640;
+    } else if (triggeredShibari) {
+      AudioEngine.playSE('shibari');
+      showCutIn('縛り！', 'SUIT LOCK', 'cutin-gold');
+      showBubble(playerIdx, '縛り！');
+      extraDelay = 580;
+    } else if (willSeven) {
+      AudioEngine.playSE('sevenPass');
+      showCutIn('7渡し！', `7-PASS (${Math.min(move.sevenCount, state.hands[playerIdx].length)}枚)`, 'cutin-gold');
+      showBubble(playerIdx, '7渡し！');
+      extraDelay = 580;
+    } else if (willTen) {
+      AudioEngine.playSE('tenDiscard');
+      showCutIn('10捨て！', `10-DISCARD (最大${Math.min(move.tenCount, state.hands[playerIdx].length)}枚)`, 'cutin-purple');
+      showBubble(playerIdx, '10捨て！', 'spec-b');
+      extraDelay = 580;
+    } else if (willSkip) {
+      AudioEngine.playSE('fiveSkip');
+      showCutIn('5スキップ！', `5-SKIP (${move.fiveCount}人飛ばし)`, 'cutin-emerald');
+      showBubble(playerIdx, `${move.fiveCount}人スキップ！`, 'spec-b');
+      extraDelay = 600;
+    }
+
+    state.postPlay = {
+      seq,
+      playerIdx,
+      move,
+      foul,
+      clearedBySpecial,
+      specialReason,
+      sevenDone: false,
+      tenDone: false,
+      needSeven: 0,
+      needTen: 0,
+      targetSeven: null,
+      finished: false,
+      miyakoTriggered: false
+    };
+
+    state.postTimer = setTimeout(() => {
+      if (state.turnSeq !== seq) return;
+      try {
+        resolvePostPlay();
+      } catch (err) {
+        state.postPlay = null;
+        state.busy = false;
+        hideModeBanner();
+        startTurn(nextActive(playerIdx));
+      }
+    }, extraDelay);
+  }
+
+  function resolvePostPlay() {
+    const pp = state.postPlay;
+    if (!pp) return;
+    const p = pp.playerIdx;
+    const move = pp.move;
+
+    // 1. Immediate finish on the played cards themselves (if hand is 0 -> instant win/foul, NO 7-pass/10-discard lock!)
+    if (!pp.finished && state.hands[p].length === 0) {
+      pp.finished = true;
+      if (pp.foul) {
+        state.loserOrder.push(p);
+        state.foulReasons[p] = '反則上がり';
+        if (checkAndFinishSet()) return;
+        const nl = nextActive(p);
+        clearTable(nl, `${PLAYER_NAMES[p]}の反則により場が流れました・${PLAYER_NAMES[nl]}から`, true);
+        return;
+      } else {
+        pp.miyakoTriggered = registerNormalFinish(p);
+        if (checkAndFinishSet()) return;
+      }
+    }
+
+    // 2. 7-Pass Resolution (ONLY if player still has cards and rule is ON)
+    if (!pp.finished && !pp.sevenDone && state.rules.sevenPass && move.sevenCount > 0 && state.hands[p].length > 0) {
+      const target = nextActive(p);
+      if (target !== null && target !== p) {
+        const cnt = Math.min(move.sevenCount, state.hands[p].length);
+        pp.needSeven = cnt;
+        pp.targetSeven = target;
+        if (p === 0) {
+          state.phase = 'seven_pass_select';
+          state.busy = false;
+          state.selectedIds.clear();
+          showModeBanner(
+            `【7渡し】${PLAYER_NAMES[target]}へ渡すカードを ${cnt}枚 選択`,
+            `不要なカードをタップして「渡す確定」を押してください`,
+            'mode-seven'
+          );
+          el.tableHint.textContent = `7渡し：${PLAYER_NAMES[target]}へ${cnt}枚渡す`;
+          renderHUDs();
+          renderPlayerHand();
+          return;
+        } else {
+          const isRevNow = state.revolution !== state.elevenBack;
+          const give = chooseOptimalRemovalSubset(state.hands[p], cnt, state, isRevNow, 'sevenPass', target);
+          const gIds = new Set(give.map(c => c.id));
+          state.hands[p] = state.hands[p].filter(c => !gIds.has(c.id));
+          state.hands[target].push(...give);
+          pp.sevenDone = true;
+          AudioEngine.playSE('sevenPass');
+
+          if (target === 0) {
+            el.tableHint.textContent = `${PLAYER_NAMES[p]}から7渡し：[ ${formatCardsText(give)} ] を受取`;
+          } else {
+            el.tableHint.textContent = `${PLAYER_NAMES[p]}が${PLAYER_NAMES[target]}へ${give.length}枚渡し`;
+          }
+          showBubble(p, `${PLAYER_NAMES[target]}へ${give.length}枚渡し`);
+          renderHUDs();
+          renderPlayerHand();
+
+          if (state.hands[p].length === 0) {
+            pp.finished = true;
+            pp.miyakoTriggered = registerNormalFinish(p) || pp.miyakoTriggered;
+            if (checkAndFinishSet()) return;
+          }
+          const seq = pp.seq;
+          state.postTimer = setTimeout(() => {
+            if (state.turnSeq !== seq) return;
+            resolvePostPlay();
+          }, 210);
+          return;
+        }
+      }
+      pp.sevenDone = true;
+    }
+
+    // 3. 10-Discard Resolution (ONLY if player still has cards and rule is ON)
+    if (!pp.finished && !pp.tenDone && state.rules.tenDiscard && move.tenCount > 0 && state.hands[p].length > 0) {
+      const cnt = Math.min(move.tenCount, state.hands[p].length);
+      pp.needTen = cnt;
+      if (p === 0) {
+        state.phase = 'ten_discard_select';
+        state.busy = false;
+        state.selectedIds.clear();
+        showModeBanner(
+          `【10捨て】捨てるカードを最大 ${cnt}枚 選択`,
+          `不要なカードを選んで「捨てる確定」（不要なら「捨てない」）`,
+          'mode-ten'
+        );
+        el.tableHint.textContent = `10捨て：最大${cnt}枚まで捨てられます`;
+        renderHUDs();
+        renderPlayerHand();
+        return;
+      } else {
+        const isRevNow = state.revolution !== state.elevenBack;
+        const disc = chooseOptimalRemovalSubset(state.hands[p], cnt, state, isRevNow, 'tenDiscard', null);
+        pp.tenDone = true;
+        if (disc.length > 0) {
+          const dIds = new Set(disc.map(c => c.id));
+          state.hands[p] = state.hands[p].filter(c => !dIds.has(c.id));
+          state.discardPile.push(...disc);
+          AudioEngine.playSE('tenDiscard');
+          el.tableHint.textContent = `${PLAYER_NAMES[p]}が10捨てで${disc.length}枚破棄`;
+          showBubble(p, `${disc.length}枚捨て！`, 'spec-b');
+          renderHUDs();
+          renderPlayerHand();
+
+          if (state.hands[p].length === 0) {
+            pp.finished = true;
+            pp.miyakoTriggered = registerNormalFinish(p) || pp.miyakoTriggered;
+            if (checkAndFinishSet()) return;
+          }
+          const seq = pp.seq;
+          state.postTimer = setTimeout(() => {
+            if (state.turnSeq !== seq) return;
+            resolvePostPlay();
+          }, 210);
+          return;
+        }
+      }
+    }
+
+    // 4. Final Turn Transition (8-Cut / Spade3 / 5-Skip / Normal Next) -> ALWAYS routes via startTurn()!
+    if (checkAndFinishSet()) return;
+
+    const hadMiyako = pp.miyakoTriggered;
+    const graceMs = hadMiyako ? 520 : 0;
+
+    if (pp.finished) {
+      if (pp.clearedBySpecial) {
+        const nl = nextActive(p);
+        clearTable(nl, `${pp.specialReason}！ ${PLAYER_NAMES[nl]}から`, false);
+        startTurn(nl, `${pp.specialReason}！ ${PLAYER_NAMES[nl]}から`, graceMs);
+      } else if (state.rules.fiveSkip && move.fiveCount > 0) {
+        const nxt = nextActiveStep(p, 1 + move.fiveCount);
+        startTurn(nxt, `5スキップ(${move.fiveCount}人飛ばし) → ${PLAYER_NAMES[nxt]}のターン`, graceMs);
+      } else {
+        const nxt = nextActive(p);
+        startTurn(nxt, `${PLAYER_NAMES[nxt]}のターン`, graceMs);
+      }
+    } else {
+      if (pp.clearedBySpecial) {
+        clearTable(p, `${pp.specialReason}！ ${PLAYER_NAMES[p]}が親です`, false);
+        startTurn(p, `${pp.specialReason}！ ${PLAYER_NAMES[p]}が親です`, graceMs);
+      } else if (state.rules.fiveSkip && move.fiveCount > 0) {
+        const nxt = nextActiveStep(p, 1 + move.fiveCount);
+        if (nxt === p) {
+          clearTable(p, `5スキップで一周！ ${PLAYER_NAMES[p]}が親です`, false);
+          startTurn(p, `5スキップで一周！ ${PLAYER_NAMES[p]}が親です`, graceMs);
+        } else {
+          startTurn(nxt, `5スキップ(${move.fiveCount}人飛ばし) → ${PLAYER_NAMES[nxt]}のターン`, graceMs);
+        }
+      } else {
+        const nxt = nextActive(p);
+        startTurn(nxt, `${PLAYER_NAMES[nxt]}のターン`, graceMs);
+      }
+    }
+  }
+
+  function completeHumanSevenPass() {
+    const pp = state.postPlay;
+    if (!pp || state.phase !== 'seven_pass_select' || state.busy) return;
+    if (state.selectedIds.size !== pp.needSeven) return;
+    clearTimers();
+
+    const give = state.hands[0].filter(c => state.selectedIds.has(c.id));
+    const gIds = new Set(give.map(c => c.id));
+    state.hands[0] = state.hands[0].filter(c => !gIds.has(c.id));
+    state.hands[pp.targetSeven].push(...give);
+    state.selectedIds.clear();
+    hideModeBanner();
+
+    pp.sevenDone = true;
+    state.phase = 'playing';
+    state.busy = true;
+    AudioEngine.playSE('sevenPass');
+    el.tableHint.textContent = `${PLAYER_NAMES[pp.targetSeven]}へ [ ${formatCardsText(give)} ] を渡しました`;
+    showBubble(0, `${PLAYER_NAMES[pp.targetSeven]}へ${give.length}枚渡し`);
+    renderHUDs();
+    renderPlayerHand();
+
+    if (state.hands[0].length === 0) {
+      pp.finished = true;
+      pp.miyakoTriggered = registerNormalFinish(0) || pp.miyakoTriggered;
+      if (checkAndFinishSet()) return;
+    }
+
+    const seq = pp.seq;
+    state.postTimer = setTimeout(() => {
+      if (state.turnSeq !== seq) return;
+      resolvePostPlay();
+    }, 180);
+  }
+
+  function completeHumanTenDiscard(skipDiscard) {
+    const pp = state.postPlay;
+    if (!pp || state.phase !== 'ten_discard_select' || state.busy) return;
+    clearTimers();
+
+    if (!skipDiscard) {
+      if (state.selectedIds.size < 1 || state.selectedIds.size > pp.needTen) return;
+      const disc = state.hands[0].filter(c => state.selectedIds.has(c.id));
+      const dIds = new Set(disc.map(c => c.id));
+      state.hands[0] = state.hands[0].filter(c => !dIds.has(c.id));
+      state.discardPile.push(...disc);
+      AudioEngine.playSE('tenDiscard');
+      el.tableHint.textContent = `[ ${formatCardsText(disc)} ] を捨てました`;
+      showBubble(0, `${disc.length}枚捨て！`, 'spec-b');
+    } else {
+      AudioEngine.playSE('deselect');
+      el.tableHint.textContent = '10捨てをスキップしました';
+    }
+
+    state.selectedIds.clear();
+    hideModeBanner();
+    pp.tenDone = true;
+    state.phase = 'playing';
+    state.busy = true;
+    renderHUDs();
+    renderPlayerHand();
+
+    if (state.hands[0].length === 0) {
+      pp.finished = true;
+      pp.miyakoTriggered = registerNormalFinish(0) || pp.miyakoTriggered;
+      if (checkAndFinishSet()) return;
+    }
+
+    const seq = pp.seq;
+    state.postTimer = setTimeout(() => {
+      if (state.turnSeq !== seq) return;
+      resolvePostPlay();
+    }, 170);
+  }
+
+  function executePass(playerIdx) {
+    if (state.busy || state.phase !== 'playing' || state.turn !== playerIdx || state.tableTop === null) return;
+    clearTimers();
+    state.busy = true;
+    AudioEngine.playSE('pass');
+    showBubble(playerIdx, 'パス', 'pass-b');
+    state.passedSet.add(playerIdx);
+    state.selectedIds.clear();
+
+    const act = activePlayers();
+    const nxt = nextActive(playerIdx);
+
+    if (nxt === state.lastPlayedBy) {
+      clearTable(nxt, `全員パス・${PLAYER_NAMES[nxt]}が親です`, true);
+      return;
+    }
+
+    if (!act.includes(state.lastPlayedBy)) {
+      let passedActiveCount = 0;
+      for (const a of act) if (state.passedSet.has(a)) passedActiveCount++;
+      if (passedActiveCount >= act.length) {
+        const newLeader = nextActive(state.lastPlayedBy);
+        clearTable(newLeader, `場が流れました・${PLAYER_NAMES[newLeader]}が親です`, true);
+        return;
+      }
+    }
+
+    startTurn(nxt, `${PLAYER_NAMES[playerIdx]}がパス → ${PLAYER_NAMES[nxt]}のターン`);
+  }
+
+  function openResultModal(finalRanks) {
+    el.resultTitle.textContent = `第${state.round}戦 結果発表`;
+    el.resultList.innerHTML = finalRanks.map((pIdx, rIdx) => {
+      const note = state.foulReasons[pIdx]
+        ? `(${state.foulReasons[pIdx]})`
+        : (rIdx === 0 ? 'トップ上がり！' : '通常終了');
+      return `<div class="result-row ${pIdx === 0 ? 'is-human' : ''}">
+        <span class="res-rank-badge rank-${rIdx}">${RANK_TITLES[rIdx]}</span>
+        <div>
+          <div class="res-name">${PLAYER_NAMES[pIdx]}</div>
+          <div class="res-note">${note}</div>
+        </div>
+        <div class="res-pts">+${RANK_POINTS[rIdx]}pt (計${state.scores[pIdx]})</div>
+      </div>`;
+    }).join('');
+    el.modalResult.classList.add('open');
+  }
+
+  /* =========================================================================
+     8. RULES MODAL & UI EVENT BINDINGS
+     ========================================================================= */
+  function syncCpuLevelUI() {
+    const meta = CPU_LEVEL_META[state.cpuLevel] || CPU_LEVEL_META.strong;
+    const descEl = document.getElementById('cpu-level-desc');
+    const crestEl = document.getElementById('crest-cpu-label');
+    if (descEl) descEl.textContent = meta.desc;
+    if (crestEl) crestEl.textContent = 'CPU: ' + meta.label;
+    document.querySelectorAll('#cpu-seg-group .cpu-seg-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.level === state.cpuLevel);
+    });
+  }
+
+  function renderRulesModal() {
+    syncCpuLevelUI();
+    el.rulesGrid.innerHTML = RULE_META.map(r => {
+      const on = state.rules[r.key];
+      return `<div class="rule-item ${on ? 'on' : ''} ${r.isNew ? 'is-new' : ''}" data-key="${r.key}">
+        <div class="rule-label-wrap">
+          <div class="rule-name">${r.name}</div>
+          <div class="rule-desc">${r.desc}</div>
+        </div>
+        <div class="toggle-switch"></div>
+      </div>`;
+    }).join('');
+
+    el.rulesGrid.querySelectorAll('.rule-item').forEach(item => {
+      item.addEventListener('click', () => {
+        AudioEngine.unlock();
+        AudioEngine.playSE('select');
+        const key = item.dataset.key;
+        state.rules[key] = !state.rules[key];
+        if (key === 'shibari' && !state.rules.shibari) state.rules.gekiShibari = false;
+        if (key === 'gekiShibari' && state.rules.gekiShibari) state.rules.shibari = true;
+        renderRulesModal();
+      });
+    });
+
+    const applyBtn = document.getElementById('btn-apply-only');
+    applyBtn.style.display = state.gameStartedOnce ? 'inline-block' : 'none';
+  }
+
+  ['touchstart', 'pointerdown', 'click'].forEach(evt => {
+    document.addEventListener(evt, () => AudioEngine.unlock(), { passive: true });
+  });
+
+  document.getElementById('btn-bgm').addEventListener('click', function() {
+    AudioEngine.unlock();
+    const next = !AudioEngine.bgmOn;
+    AudioEngine.setBGM(next);
+    document.getElementById('bgm-state').textContent = next ? 'ON' : 'OFF';
+    this.classList.toggle('is-off', !next);
+    AudioEngine.playSE('select');
+  });
+
+  document.getElementById('btn-se').addEventListener('click', function() {
+    AudioEngine.unlock();
+    const next = !AudioEngine.seOn;
+    AudioEngine.setSE(next);
+    document.getElementById('se-state').textContent = next ? 'ON' : 'OFF';
+    this.classList.toggle('is-off', !next);
+    if (next) AudioEngine.playSE('select');
+  });
+
+  document.getElementById('btn-rules').addEventListener('click', () => {
+    AudioEngine.unlock();
+    AudioEngine.playSE('select');
+    renderRulesModal();
+    el.modalRules.classList.add('open');
+  });
+
+  document.getElementById('btn-rules-close').addEventListener('click', () => {
+    if (!state.gameStartedOnce) startNewSeries();
+    else el.modalRules.classList.remove('open');
+  });
+
+  document.getElementById('btn-new').addEventListener('click', () => {
+    AudioEngine.unlock();
+    AudioEngine.playSE('select');
+    startNewSeries();
+  });
+
+  document.querySelectorAll('#cpu-seg-group .cpu-seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AudioEngine.unlock();
+      AudioEngine.playSE('select');
+      state.cpuLevel = btn.dataset.level;
+      syncCpuLevelUI();
+    });
+  });
+
+  document.getElementById('preset-std').addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    for (const r of RULE_META) state.rules[r.key] = r.def;
+    state.rules.gekiShibari = false;
+    renderRulesModal();
+  });
+
+  document.getElementById('preset-all').addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    for (const r of RULE_META) state.rules[r.key] = true;
+    renderRulesModal();
+  });
+
+  document.getElementById('preset-simple').addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    for (const r of RULE_META) state.rules[r.key] = false;
+    state.rules.revolution = true;
+    state.rules.eightCut = true;
+    renderRulesModal();
+  });
+
+  document.getElementById('btn-apply-only').addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    el.modalRules.classList.remove('open');
+    renderPlayerHand();
+  });
+
+  document.getElementById('btn-start-game').addEventListener('click', () => {
+    AudioEngine.unlock();
+    AudioEngine.playSE('select');
+    startNewSeries();
+  });
+
+  el.btnPlay.addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (state.phase === 'exchange_select') {
+      completeHumanExchange();
+      return;
+    }
+    if (state.phase === 'seven_pass_select') {
+      completeHumanSevenPass();
+      return;
+    }
+    if (state.phase === 'ten_discard_select') {
+      completeHumanTenDiscard(false);
+      return;
+    }
+    if (state.phase !== 'playing' || state.turn !== 0 || state.busy) return;
+    const selCards = state.hands[0].filter(c => state.selectedIds.has(c.id));
+    const move = getBestMoveForSelection(selCards, state, state.hands[0].length);
+    if (!move) return;
+    executePlay(0, move);
+  });
+
+  el.btnPass.addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (state.phase === 'ten_discard_select') {
+      completeHumanTenDiscard(true);
+      return;
+    }
+    if (state.phase !== 'playing' || state.turn !== 0 || state.busy || state.tableTop === null) return;
+    executePass(0);
+  });
+
+  el.btnHint.addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (state.phase !== 'playing' || state.turn !== 0 || state.busy) return;
+    let rec = null;
+    try {
+      const hintState = { ...state, cpuLevel: 'ultimate' };
+      rec = chooseCPUMove(state.hands[0], hintState, activePlayers());
+    } catch (e) {
+      const legal = generateAllLegalMoves(state.hands[0], state);
+      rec = legal.length > 0 ? legal[0] : null;
+    }
+    state.selectedIds.clear();
+    if (rec) {
+      for (const c of rec.cards) state.selectedIds.add(c.id);
+      AudioEngine.playSE('select');
+    } else {
+      AudioEngine.playSE('deselect');
+      el.tableHint.textContent = 'パスがおすすめです（または出せる札がありません）';
+    }
+    renderPlayerHand();
+  });
+
+  el.btnSort.addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (state.busy && state.phase === 'playing') return;
+    AudioEngine.playSE('select');
+    state.sortMode = (state.sortMode === 'strength') ? 'suit' : 'strength';
+    el.btnSort.textContent = (state.sortMode === 'strength') ? '強さ順' : 'スート順';
+    renderPlayerHand();
+  });
+
+  el.btnClearSel.addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (state.busy && state.phase === 'playing') return;
+    if (state.selectedIds.size > 0) {
+      state.selectedIds.clear();
+      AudioEngine.playSE('deselect');
+      renderPlayerHand();
+    }
+  });
+
+  document.getElementById('btn-res-next').addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (!el.modalResult.classList.contains('open')) return;
+    AudioEngine.playSE('select');
+    el.modalResult.classList.remove('open');
+    state.round++;
+    startSet();
+  });
+
+  document.getElementById('btn-res-new').addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (!el.modalResult.classList.contains('open')) return;
+    AudioEngine.playSE('select');
+    startNewSeries();
+  });
+
+  document.getElementById('btn-ex-ok').addEventListener('click', () => {
+    AudioEngine.unlock();
+    if (!el.modalExchange.classList.contains('open')) return;
+    AudioEngine.playSE('select');
+    el.modalExchange.classList.remove('open');
+    const daihinmin = state.prevRanks ? state.prevRanks[3] : 0;
+    beginPlayingPhase(daihinmin, `カード交換完了！ 大貧民(${PLAYER_NAMES[daihinmin]})から先攻`);
+  });
+
+  window.addEventListener('resize', () => {
+    if (state.hands[0].length > 0) renderPlayerHand();
+    for (let p = 1; p <= 3; p++) renderOpponentFan(p);
+  });
+
+  /* =========================================================================
+     9. GUIDE / PRIVACY POLICY MODAL, AD SLOT OBSERVER & PWA PNG GENERATOR
+     ========================================================================= */
+  const modalGuide = document.getElementById('modal-guide');
+  const tabBtnRules = document.getElementById('tab-btn-rules');
+  const tabBtnPolicy = document.getElementById('tab-btn-policy');
+  const paneRules = document.getElementById('guide-pane-rules');
+  const panePolicy = document.getElementById('guide-pane-policy');
+
+  function switchGuideTab(tab) {
+    const isRules = (tab === 'rules');
+    tabBtnRules.classList.toggle('active', isRules);
+    tabBtnPolicy.classList.toggle('active', !isRules);
+    paneRules.classList.toggle('active', isRules);
+    panePolicy.classList.toggle('active', !isRules);
+  }
+
+  document.getElementById('btn-guide').addEventListener('click', () => {
+    AudioEngine.unlock();
+    AudioEngine.playSE('select');
+    switchGuideTab('rules');
+    modalGuide.classList.add('open');
+  });
+
+  document.getElementById('btn-guide-close').addEventListener('click', () => {
+    AudioEngine.playSE('deselect');
+    modalGuide.classList.remove('open');
+  });
+
+  document.getElementById('btn-guide-ok').addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    modalGuide.classList.remove('open');
+  });
+
+  tabBtnRules.addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    switchGuideTab('rules');
+  });
+
+  tabBtnPolicy.addEventListener('click', () => {
+    AudioEngine.playSE('select');
+    switchGuideTab('policy');
+  });
+
+  // Auto-toggle ad slot visibility when real ad elements/iframes are inserted
+  function initAdSlotAutoVisibility(slotId, innerId) {
+    const slotEl = document.getElementById(slotId);
+    const innerEl = document.getElementById(innerId);
+    if (!slotEl || !innerEl) return;
+    const syncVis = () => {
+      const hasRealContent = Array.from(innerEl.children).some(node => node.nodeType === 1);
+      slotEl.classList.toggle('has-ad', hasRealContent);
+      if (slotId === 'ad-slot-bottom' && state.hands[0].length > 0) {
+        renderPlayerHand();
+      }
+    };
+    syncVis();
+    if (typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(syncVis);
+      obs.observe(innerEl, { childList: true, subtree: true });
+    }
+  }
+  initAdSlotAutoVisibility('ad-slot-bottom', 'ad-slot-bottom-inner');
+  initAdSlotAutoVisibility('ad-slot-result', 'ad-slot-result-inner');
+
+  // Generate crisp Dark Casino Card PNG Data URI via Canvas for iOS Safari & Android PWA Icons
+  function initPWAIconsAndManifest() {
+    try {
+      const size = 192;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Dark casino table gradient background (#14191d -> #233335)
+      const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.42, 12, size * 0.5, size * 0.5, size * 0.72);
+      bgGrad.addColorStop(0, '#273a3c');
+      bgGrad.addColorStop(0.65, '#14191d');
+      bgGrad.addColorStop(1, '#0c1013');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, size, size);
+
+      // Outer gold trim frame
+      ctx.strokeStyle = '#d8b156';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(8, 8, size - 16, size - 16);
+
+      function drawRoundedRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      // Tilted Back Card (Dark Gold Foil)
+      ctx.save();
+      ctx.translate(size * 0.41, size * 0.47);
+      ctx.rotate(-0.18);
+      ctx.fillStyle = '#1b2126';
+      ctx.strokeStyle = '#c9a14a';
+      ctx.lineWidth = 3;
+      drawRoundedRect(ctx, -34, -48, 68, 96, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Front Ace of Spades Luxury Card
+      ctx.save();
+      ctx.translate(size * 0.56, size * 0.46);
+      ctx.rotate(0.11);
+      ctx.shadowColor = 'rgba(0,0,0,0.65)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = '#faf6ec';
+      ctx.strokeStyle = '#e7c875';
+      ctx.lineWidth = 2.5;
+      drawRoundedRect(ctx, -35, -49, 70, 98, 8);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.stroke();
+
+      // Corner "A" + Spade pip
+      ctx.fillStyle = '#181e24';
+      ctx.font = '900 17px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('A', -21, -28);
+
+      // Center Spade Emblem
+      ctx.beginPath();
+      ctx.moveTo(0, -18);
+      ctx.bezierCurveTo(-11, -3, -21, 4, -21, 12);
+      ctx.bezierCurveTo(-21, 19, -14, 22, -8, 22);
+      ctx.bezierCurveTo(-4, 22, -1.5, 20, 0, 17);
+      ctx.bezierCurveTo(1.5, 20, 4, 22, 8, 22);
+      ctx.bezierCurveTo(14, 22, 21, 19, 21, 12);
+      ctx.bezierCurveTo(21, 4, 11, -3, 0, -18);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-3, 15);
+      ctx.lineTo(-8, 28);
+      ctx.lineTo(8, 28);
+      ctx.lineTo(3, 15);
+      ctx.fill();
+      ctx.restore();
+
+      // Gold Title Banner at Bottom
+      ctx.fillStyle = '#f5d682';
+      ctx.font = '900 22px "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('大富豪', size * 0.5, size - 16);
+
+      const pngDataUri = canvas.toDataURL('image/png');
+      const appleIconEl = document.getElementById('pwa-apple-icon');
+      const favIconEl = document.getElementById('pwa-icon');
+      const manifestEl = document.getElementById('pwa-manifest');
+      if (appleIconEl) appleIconEl.href = pngDataUri;
+      if (favIconEl) favIconEl.href = pngDataUri;
+
+      if (manifestEl) {
+        const manifestObj = {
+          name: '大富豪 - Luxury Casino',
+          short_name: '大富豪',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          orientation: 'portrait',
+          theme_color: '#14191d',
+          background_color: '#14191d',
+          icons: [
+            { src: pngDataUri, sizes: '192x192', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        manifestEl.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifestObj));
+      }
+    } catch (e) {}
+  }
+
+  initPWAIconsAndManifest();
+
+  // Register external Service Worker (./sw.js) for GitHub Pages offline caching
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // Initial UI boot
+  renderRulesModal();
+})();
+</script>
+</body>
+</html>
